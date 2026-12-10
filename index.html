@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--edge-color: #38bdf8; --edge-border-color: #38bdf8; --edge-font: 'Quicksand', sans-serif; --edge-glow: 14px; --edge-shadow-y: 8px; --edge-shadow-blur: 24px; --edge-shadow-opacity: 0.5; --edge-digits-size: 2rem; --edge-bg: rgba(12, 16, 24, 0.82);">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>A Timer & Clock Overlay  - Corner Ver - from myuu<</title>
+  <title>A Timer &amp; Clock Overlay  - Corner Ver - from myuu</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Fredoka:wght@400;600;700&family=Google+Sans+Code:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&family=Nunito:wght@400;700;900&family=Orbitron:wght@500;700;900&family=Quicksand:wght@500;700&family=Share+Tech+Mono&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Chewy&amp;family=Fredoka:wght@400;600;700&amp;family=Google+Sans+Code:ital,wght@0,400..700;1,400..700&amp;family=Inter:wght@400;600;800&amp;family=JetBrains+Mono:wght@400;700&amp;family=Nunito:wght@400;700;900&amp;family=Orbitron:wght@500;700;900&amp;family=Quicksand:wght@500;700&amp;family=Share+Tech+Mono&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
   <style>
     :root {
       /* Theme Palette */
@@ -103,7 +103,7 @@
 
     .brand-group .edge-badge {
 		font-size: 0.75rem;
-		font-family: var(--font);
+		font-family: var(--font-ui);
 		font-weight: 700;
 		background: linear-gradient(135deg, #ff7b91, #ffa5a5);
 		color: #fff;
@@ -613,7 +613,7 @@
       border-color: var(--brand-accent);
     }
 
-    /* Quick OBS Stream Guide box */
+    /* Quick OBS Guide inside sidebar footer */
     .guide-box {
       background-color: var(--bg-card);
       border: 1px solid var(--border);
@@ -660,7 +660,7 @@
       background-color: #ffcdc960;
       padding: 2px 6px;
       border-radius: 4px;
-      font-family: var(--font);
+      font-family: var(--font-ui);
       font-size: 0.8em;
       border: 1px solid var(--border);
     }
@@ -843,8 +843,6 @@
     .edge-hud-wrapper.edge-left { transform-origin: left center !important; }
     .edge-hud-wrapper.edge-right { transform-origin: right center !important; }
 
-
-
     .edge-hud-wrapper:active {
       cursor: grabbing;
     }
@@ -883,7 +881,6 @@
       gap: 6px;
     }
 
-    /* Core Edge Widget Container */
     .edge-status-badge {
       display: flex;
       align-items: center;
@@ -937,7 +934,6 @@
     }
 
     /* Divider styles for Edge HUD */
-    /* Horizontal Layout Dividers */
     .edge-widget.dividers-solid .edge-tag { border-right: 1px solid rgba(255, 255, 255, 0.25); padding-right: 12px; }
     .edge-widget.dividers-solid .edge-subline:not(:empty) { border-left: 1px solid rgba(255, 255, 255, 0.25); padding-left: 12px; }
     
@@ -1302,22 +1298,11 @@
       font-size: 0.85em;
       border: 1px solid var(--border-light);
     }
-
-    /* Edge Guide Lines on Preview */
-    .edge-guide-indicator {
-      position: absolute;
-      background: rgba(235, 99, 131, 0.4);
-      pointer-events: none;
-      z-index: 12;
-      display: none;
-	  
-    }
-	
-	.brand-text sup {
-    font-size: 0.45em;
-    color: #ff5689;
-    margin-left: 2px;
-}
+		
+	.brand-text h1 sup {
+		font-size:0.5em; 
+		color: #FF5689;
+	}
   </style>
 </head>
 <body>
@@ -1327,13 +1312,13 @@
     <div class="brand-group">
       <span class="brand-icon">🧭</span>
       <div class="brand-text">
-        <h1>This is a ~Clock and Timers, Corner Ver~ <sup>from myuu</sup></h1>
-        <p>A simple  clock, countdown timer &amp; stopwatch, this time on corners!</p>
+        <h1>A Clock &amp; Timer Overlay <sup>from myuu</sup></h1>
+        <p>A simple clock, countdown timer &amp; stopwatch, this time on corners!</p>
       </div>
-	  <span class="edge-badge">Ver 1</span>
+	  <span class="edge-badge">Ver 1.2</span>
     </div>
     <div class="header-actions">
-      <button class="btn btn-secondary" onclick="downloadAsHtml()" title="Download standalone HTML file">
+      <button class="btn btn-secondary" onclick="downloadAsHtml()" title="Download standalone HTML file with baked-in settings">
         <span>📥</span> Download .HTML
       </button>
       <button class="btn btn-secondary" onclick="toggleSetupModal()">
@@ -1419,7 +1404,7 @@
         </div>
 
         <div class="section-title">
-          <span>🏷️</span> 3. Docking Form Factor
+          <span>📐</span> 3. Docking Form Factor
         </div>
 
         <div class="style-type-grid">
@@ -1484,9 +1469,7 @@
         </div>
 
         <div style="display: flex; gap: 8px; margin-bottom: 16px;">
-          <button class="btn btn-success" style="flex: 1;" id="timer-play-btn" onclick="toggleTimer()">
-            <span>▶️</span> Start
-          </button>
+          <button class="btn btn-success" style="flex: 1;" id="timer-play-btn" onclick="toggleTimer()"><span>▶️</span> Start</button>
           <button class="btn btn-secondary" style="flex: 1;" onclick="resetTimer()">
             <span>🔄</span> Reset
           </button>
@@ -1529,7 +1512,7 @@
             <span>Show AM / PM indicator</span>
           </div>
           <label class="switch">
-            <input type="checkbox" id="clock12h" checked onchange="updateClockSettings()">
+            <input type="checkbox" id="clock12h" checked="" onchange="updateClockSettings()">
             <span class="slider-switch"></span>
           </label>
         </div>
@@ -1540,7 +1523,7 @@
             <span>Show ticking seconds</span>
           </div>
           <label class="switch">
-            <input type="checkbox" id="clockSeconds" checked onchange="updateClockSettings()">
+            <input type="checkbox" id="clockSeconds" checked="" onchange="updateClockSettings()">
             <span class="slider-switch"></span>
           </label>
         </div>
@@ -1551,7 +1534,7 @@
             <span>Show calendar date beside/below time</span>
           </div>
           <label class="switch">
-            <input type="checkbox" id="clockDateToggle" checked onchange="updateClockSettings()">
+            <input type="checkbox" id="clockDateToggle" checked="" onchange="updateClockSettings()">
             <span class="slider-switch"></span>
           </label>
         </div>
@@ -1559,7 +1542,7 @@
         <div class="control-row" id="dateFormatRow">
           <label for="clockDateFormat">Date Format</label>
           <select id="clockDateFormat" onchange="updateClockSettings()">
-            <option value="short" selected>Short Month (Oct 24, 2026)</option>
+            <option value="short" selected="">Short Month (Oct 24, 2026)</option>
             <option value="weekday">Weekday + Date (Sat, Oct 24)</option>
             <option value="dayMonth">Day Month (24 Oct 2026)</option>
             <option value="iso">ISO Date (2026-10-24)</option>
@@ -1592,7 +1575,6 @@
           <label for="stopwatchLabel">Stopwatch Edge Label</label>
           <input type="text" id="stopwatchLabel" value="Stopwatch" oninput="updateStopwatchLabel(this.value)">
         </div>
-
       </div>
 
       <!-- 5. STYLE & AESTHETICS TAB -->
@@ -1635,7 +1617,7 @@
         <div class="control-row">
           <label for="fontSelect">Typography</label>
           <select id="fontSelect" onchange="updateStyleProperty('font', this.value)">
-            <option value="'Quicksand', sans-serif" selected>Cute Rounded (Quicksand)</option>
+            <option value="'Quicksand', sans-serif" selected="">Cute Rounded (Quicksand)</option>
             <option value="'Orbitron', monospace">Sci-Fi Cyber (Orbitron)</option>
             <option value="'Inter', sans-serif">Modern Clean (Inter)</option>
             <option value="'Fredoka', sans-serif">Playful Bubbly (Fredoka)</option>
@@ -1658,7 +1640,7 @@
           <label for="dividerSelect">Widget Separator Lines</label>
           <select id="dividerSelect" onchange="updateStyleProperty('dividers', this.value)">
             <option value="none">None (Frameless)</option>
-            <option value="solid" selected>Solid Lines</option>
+            <option value="solid" selected="">Solid Lines</option>
             <option value="dashed">Dashed Lines</option>
             <option value="dotted">Dotted Lines</option>
           </select>
@@ -1666,8 +1648,8 @@
 
         <div class="control-row">
           <label for="animSelect">Digit Change Transition</label>
-          <select id="animSelect">
-            <option value="fade" selected>Smooth Fade</option>
+          <select id="animSelect" onchange="updateStyleProperty('transitionType', this.value)">
+            <option value="fade" selected="">Smooth Fade</option>
             <option value="slide-up">Slide Up</option>
             <option value="slide-down">Slide Down</option>
             <option value="zoom">Zoom Pop</option>
@@ -1741,17 +1723,10 @@
       <div class="guide-box">
 		<b>💡 Stream Setup Tip:</b><br><br>
         <ul class="setup-steps">
-		   <li>  Pick an edge (Top, Bottom, Left, Right), drag the slider to place it exactly where it doesn't obstruct your gameplay or stream webcam, then click <b>Enter OBS Overlay Mode</b>!</li>
-          <li>Adjust colors and re-order accounts.</li>
-          <li>Your settings are saved locally but I do recommend to just download the HTML.</li>
-          <li>Set screen backdrop to <b>Chroma Key</b> or <b>Other Color</b> before overlay capture.</li>
-			<br>
-		  <li>It should work for OBS Studio &amp; XSplit.</li>
-		  <li>But if it doesn't work, then let me know!</li>
-		  <li>I'll do more, if I got bored
-		</li>
+		   <li>Pick an edge (Top, Bottom, Left, Right), drag the slider to place it exactly where it doesn't obstruct your gameplay or stream webcam, then click <b>Enter OBS Overlay Mode</b>!</li>
+          <li>Your settings are automatically saved locally and can be baked into your custom HTML download.</li>
+          <li>Works for OBS Studio, Streamlabs, &amp; XSplit.</li>
 		</ul>
-		
       </div>
     </aside>
 
@@ -1774,7 +1749,6 @@
       <div class="screen-container" id="screenContainer">
         <div class="virtual-screen bg-greenscreen" id="virtualMonitor">
          
-
           <!-- Clickable Edge Hotspots on Monitor -->
           <div class="edge-click-zone edge-zone-top" onclick="selectEdge('top')" title="Click to dock to TOP edge">
             <span class="edge-zone-label">CLICK FOR TOP EDGE</span>
@@ -1792,8 +1766,8 @@
           <!-- Overlay Viewport where the edge widget lives -->
           <div class="overlay-viewport" id="overlayViewport">
             <!-- Dynamic Edge Dock HUD Container -->
-            <div class="edge-hud-wrapper form-notch edge-top" id="edgeHudWrapper">
-              <div class="edge-widget" id="edgeWidget">
+            <div class="edge-hud-wrapper form-notch edge-top" id="edgeHudWrapper" style="transform-origin: center top; top: 0px; left: 50%; transform: translateX(-50%) scale(1);">
+              <div class="edge-widget dividers-solid" id="edgeWidget">
                 <div class="edge-hud-content" id="edgeHudContent">
                   <!-- Tag Header -->
                   <div class="edge-tag" id="edgeTagLabel">Starting in:</div>
@@ -1831,12 +1805,11 @@
         <ol class="setup-steps-list">
           <li>Adjust the <b>Edge Dock</b> (Top, Bottom, Left, or Right) and slide the <b>Placement Slider</b> to position it along the edge.</li>
           <li>Click <code>📥 Download .HTML</code> in the top bar to save this standalone overlay to your computer.</li>
-          <li>In OBS Studio, add a new source: click <code>+</code> &rarr; <code>Browser</code>.</li>
+          <li>In OBS Studio, add a new source: click <code>+</code> → <code>Browser</code>.</li>
           <li>Check the <code>"Local file"</code> checkbox, click <b>Browse</b>, and pick your saved HTML file.</li>
           <li>Set the width &amp; height to match your canvas (e.g., <b>1920 x 1080</b>) and check <code>Shutdown source when not visible</code>.</li>
-          <li>Right-click the Browser source in OBS &rarr; <b>Interact</b>, click <b>Enter OBS Overlay Mode</b>.</li>
+          <li>Right-click the Browser source in OBS → <b>Interact</b>, click <b>Enter OBS Overlay Mode</b>.</li>
           <li>If you use the Green Screen backdrop, add a <b>Chroma Key</b> filter in OBS to make the background 100% transparent.</li>
-		  <li>You can download separate HTML files for each feature so you don't get confused.</li>
         </ol>
       </div>
       <div style="padding: 12px 20px; border-top: 1px solid var(--border); display:flex; justify-content:flex-end;">
@@ -1845,9 +1818,12 @@
     </div>
   </div>
 
+  <!-- Embedded Initial State for Standalone OBS File -->
+  <script id="embeddedState" type="application/json">{}</script>
+
   <script>
-    // Global Application State
-    const state = {
+    // Global Application State - WILL BE BAKED AUTOMATICALLY ON DOWNLOAD
+    let state = {
       activeTab: 'timer', // 'timer', 'clock', 'stopwatch'
       activeEdge: 'top',  // 'top', 'bottom', 'left', 'right'
       placementPercent: 50, // 0 to 100
@@ -1893,10 +1869,160 @@
         shadowBlur: 24,
         shadowOpacity: 50,
         fontSize: 2.0,
-        dividers: 'solid'
+        dividers: 'solid',
+        transitionType: 'fade'
       },
+      fileId: 'default',
       lastRenderedDigits: ''
     };
+
+    // Storage Key isolates different downloaded copies so they don't overwrite each other
+    const STORAGE_KEY = 'clock_timer_obs_setup_' + (state.fileId || 'default');
+
+    function saveSetup() {
+      try {
+        // Prepare state copy (excluding active interval timers)
+        const stateCopy = { ...state };
+        stateCopy.timerInterval = null;
+        stateCopy.clockInterval = null;
+        stateCopy.stopwatchInterval = null;
+        stateCopy.timerRunning = false;
+        stateCopy.stopwatchRunning = false;
+
+        const payload = JSON.stringify(stateCopy);
+        try { localStorage.setItem(STORAGE_KEY, payload); } catch (e) {}
+        try {
+          const expires = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toUTCString();
+          document.cookie = `${STORAGE_KEY}=${encodeURIComponent(payload)}; expires=${expires}; path=/; SameSite=Lax`;
+        } catch (e) {}
+      } catch (err) {
+        console.warn('Could not save configuration:', err);
+      }
+    }
+
+    function loadSetup() {
+      try {
+        let savedRaw = null;
+        try { savedRaw = localStorage.getItem(STORAGE_KEY); } catch (e) {}
+        if (!savedRaw && document.cookie) {
+          try {
+            const cookieMatch = document.cookie.match(new RegExp('(?:^|; )' + STORAGE_KEY + '=([^;]*)'));
+            if (cookieMatch) savedRaw = decodeURIComponent(cookieMatch[1]);
+          } catch (e) {}
+        }
+        // Fallback: check embeddedState tag if we bake it there
+        if (!savedRaw) {
+          const embeddedEl = document.getElementById('embeddedState');
+          if (embeddedEl && embeddedEl.textContent.trim().length > 2) {
+            savedRaw = embeddedEl.textContent.trim();
+          }
+        }
+        if (savedRaw) {
+          const parsed = JSON.parse(savedRaw);
+          if (parsed && typeof parsed === 'object') {
+            state = Object.assign(state, parsed);
+          }
+        }
+      } catch (err) {
+        console.warn('Could not load configuration:', err);
+      }
+    }
+
+    // Initialize/Sync UI controls
+    function syncUIFromState() {
+      // 1. Edge Tab
+      document.querySelectorAll('.edge-btn').forEach(btn => btn.classList.remove('active'));
+      const activeBtn = document.getElementById(`edgeBtn-${state.activeEdge}`);
+      if (activeBtn) activeBtn.classList.add('active');
+
+      document.getElementById('edgePositionSlider').value = state.placementPercent;
+      updatePlacementDisplay();
+
+      document.getElementById('edgeInsetSlider').value = state.edgeInset;
+      document.getElementById('edgeInsetVal').textContent = `${state.edgeInset}px${state.edgeInset == 0 ? ' (Flush)' : ''}`;
+
+      document.querySelectorAll('.style-type-card').forEach(c => c.classList.remove('active'));
+      const card = document.getElementById(`formCard-${state.formFactor}`);
+      if (card) card.classList.add('active');
+
+      document.getElementById('verticalStackToggle').checked = state.verticalStack;
+
+      // 2. Timer Tab
+      const totalSecs = state.timerDuration;
+      const h = Math.floor(totalSecs / 3600);
+      const m = Math.floor((totalSecs % 3600) / 60);
+      const s = totalSecs % 60;
+      document.getElementById('timer-h').value = h;
+      document.getElementById('timer-m').value = m;
+      document.getElementById('timer-s').value = s;
+
+      document.getElementById('timerLabel').value = state.timerLabel;
+      document.getElementById('timerFinishMsg').value = state.timerFinishMsg;
+
+      // 3. Clock Tab
+      document.getElementById('clockTimezone').value = state.clockTimezone;
+      document.getElementById('clock12h').checked = state.clock12h;
+      document.getElementById('clockSeconds').checked = state.clockSeconds;
+      document.getElementById('clockDateToggle').checked = state.clockShowDate;
+      document.getElementById('clockDateFormat').value = state.clockDateFormat;
+      document.getElementById('clockLabel').value = state.clockLabel;
+
+      const dfRow = document.getElementById('dateFormatRow');
+      if (dfRow) dfRow.style.display = state.clockShowDate ? 'block' : 'none';
+
+      // 4. Stopwatch Tab
+      document.getElementById('stopwatchLabel').value = state.stopwatchLabel;
+
+      // 5. Style Tab
+      document.getElementById('customColorInput').value = state.style.color;
+      document.getElementById('colorHexText').textContent = state.style.color;
+
+      document.querySelectorAll('.color-dot').forEach(d => {
+        const dotBg = d.style.backgroundColor;
+        if (dotBg && (dotBg === state.style.color || hexToRgb(state.style.color) === hexToRgb(dotBg))) {
+          d.classList.add('active');
+        } else {
+          d.classList.remove('active');
+        }
+      });
+
+      document.getElementById('fontSelect').value = state.style.font;
+      document.getElementById('fontSizeSlider').value = state.style.fontSize;
+      document.getElementById('fontSizeVal').textContent = `${state.style.fontSize}rem`;
+
+      document.getElementById('dividerSelect').value = state.style.dividers;
+      document.getElementById('animSelect').value = state.style.transitionType || 'fade';
+
+      document.getElementById('scaleSlider').value = state.style.scale;
+      document.getElementById('scaleVal').textContent = `${state.style.scale}x`;
+
+      document.getElementById('glowSlider').value = state.style.glow;
+      document.getElementById('glowVal').textContent = `${state.style.glow}px`;
+
+      document.getElementById('bgOpacitySlider').value = state.style.bgOpacity;
+      document.getElementById('bgOpacityVal').textContent = `${state.style.bgOpacity}%`;
+
+      document.getElementById('bgColorInput').value = state.style.bgColor;
+      document.getElementById('bgColorHexText').textContent = state.style.bgColor;
+
+      document.getElementById('shadowYSlider').value = state.style.shadowY;
+      document.getElementById('shadowYVal').textContent = `${state.style.shadowY}px`;
+
+      document.getElementById('shadowBlurSlider').value = state.style.shadowBlur;
+      document.getElementById('shadowBlurVal').textContent = `${state.style.shadowBlur}px`;
+
+      document.getElementById('shadowOpacitySlider').value = state.style.shadowOpacity;
+      document.getElementById('shadowOpacityVal').textContent = `${state.style.shadowOpacity}%`;
+
+      // Trigger actual view tab and start appropriate loops
+      switchTab(state.activeTab);
+      applyStyleProperties();
+      applyEdgePositioning();
+    }
+
+    let currentIndex = 0;
+    let rotationTimer = null;
+    let isPlaying = true;
 
     // ==========================================
     // TAB NAVIGATION
@@ -1905,10 +2031,13 @@
       if (tabId === 'edge' || tabId === 'style') {
         // Just show configuration panels without stopping active tickers
         document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-        document.getElementById(`tab-${tabId}-btn`).classList.add('active');
+        const activeTabBtn = document.getElementById(`tab-${tabId}-btn`);
+        if (activeTabBtn) activeTabBtn.classList.add('active');
 
         document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-        document.getElementById(`${tabId}-tab`).classList.add('active');
+        const activeTabContent = document.getElementById(`${tabId}-tab`);
+        if (activeTabContent) activeTabContent.classList.add('active');
+        saveSetup();
         return;
       }
 
@@ -1920,7 +2049,8 @@
       });
 
       document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-      document.getElementById(`${tabId}-tab`).classList.add('active');
+      const activeContent = document.getElementById(`${tabId}-tab`);
+      if (activeContent) activeContent.classList.add('active');
 
       stopAllTickers();
 
@@ -1932,6 +2062,7 @@
         resetStopwatch();
       }
       updateHUDDisplay();
+      saveSetup();
     }
 
     function stopAllTickers() {
@@ -1992,12 +2123,14 @@
       }
 
       applyEdgePositioning();
+      saveSetup();
     }
 
     function onPlacementSliderChange(val) {
       state.placementPercent = parseInt(val, 10);
       updatePlacementDisplay();
       applyEdgePositioning();
+      saveSetup();
     }
 
     function snapPlacement(val) {
@@ -2020,6 +2153,7 @@
       state.edgeInset = parseInt(val, 10);
       document.getElementById('edgeInsetVal').textContent = `${val}px${val == 0 ? ' (Flush)' : ''}`;
       applyEdgePositioning();
+      saveSetup();
     }
 
     function selectFormFactor(form) {
@@ -2028,11 +2162,13 @@
       const card = document.getElementById(`formCard-${form}`);
       if (card) card.classList.add('active');
       applyEdgePositioning();
+      saveSetup();
     }
 
     function toggleVerticalStack(checked) {
       state.verticalStack = checked;
       applyEdgePositioning();
+      saveSetup();
     }
 
     function applyEdgePositioning() {
@@ -2071,8 +2207,6 @@
       }
 
       if (form === 'banner') {
-        // Full Edge Banner: spans entire width/height
-        // Scale only the inner content so backplate stays 100% edge-to-edge
         innerContent.style.transform = `scale(${state.style.scale})`;
         innerContent.style.transformOrigin = 'center center';
 
@@ -2092,8 +2226,6 @@
         return;
       }
 
-      // Compact forms: notch, pill, minimal
-      // Scale the entire wrapper so borders/backplate scale down and fit flush
       if (edge === 'top') {
         wrapper.style.top = `${inset}px`;
         wrapper.style.left = `${pct}%`;
@@ -2229,6 +2361,7 @@
       const s = parseInt(document.getElementById('timer-s').value) || 0;
       state.timerDuration = (h * 3600) + (m * 60) + s;
       resetTimer();
+      saveSetup();
     }
 
     function resetTimer() {
@@ -2304,15 +2437,18 @@
         state.timerDuration = Math.max(0, state.timerDuration + amount);
         resetTimer();
       }
+      saveSetup();
     }
 
     function updateTimerLabel(val) {
       state.timerLabel = val;
       if (state.activeTab === 'timer') updateHUDDisplay();
+      saveSetup();
     }
 
     function updateFinishMsg(val) {
       state.timerFinishMsg = val;
+      saveSetup();
     }
 
     // ==========================================
@@ -2335,6 +2471,7 @@
       if (dfRow) dfRow.style.display = state.clockShowDate ? 'block' : 'none';
 
       if (state.activeTab === 'clock') updateClockDisplay();
+      saveSetup();
     }
 
     function updateClockDisplay() {
@@ -2403,6 +2540,7 @@
     function updateClockLabel(val) {
       state.clockLabel = val;
       if (state.activeTab === 'clock') updateHUDDisplay();
+      saveSetup();
     }
 
     // ==========================================
@@ -2470,6 +2608,7 @@
     function updateStopwatchLabel(val) {
       state.stopwatchLabel = val;
       if (state.activeTab === 'stopwatch') updateHUDDisplay();
+      saveSetup();
     }
 
     // ==========================================
@@ -2522,6 +2661,7 @@
       }
 
       applyStyleProperties();
+      saveSetup();
     }
 
     function updateStyleProperty(prop, value) {
@@ -2554,8 +2694,11 @@
         document.getElementById('fontSizeVal').textContent = `${value}rem`;
       } else if (prop === 'dividers') {
         state.style.dividers = value;
+      } else if (prop === 'transitionType') {
+        state.style.transitionType = value;
       }
       applyStyleProperties();
+      saveSetup();
     }
 
     function applyStyleProperties() {
@@ -2704,6 +2847,7 @@
         updateStyleProperty('dividers', 'solid');
         document.getElementById('dividerSelect').value = 'solid';
       }
+      saveSetup();
     }
 
     // ==========================================
@@ -2764,18 +2908,50 @@
       m.style.display = m.style.display === 'flex' ? 'none' : 'flex';
     }
 
-    // ==========================================
-    // DOWNLOAD STANDALONE HTML
-    // ==========================================
+    // Download standalone HTML file with current state baked in!
     function downloadAsHtml() {
-      const doc = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-      const blob = new Blob([doc], { type: 'text/html;charset=utf-8' });
+      // Create an isolated state for this specific downloaded version
+      const bakedState = { 
+        ...state, 
+        fileId: 'file_' + Math.random().toString(36).substr(2, 9) 
+      };
+      
+      // Clone the document so we can strip dynamic elements, UI state flags, and notifications
+      const clone = document.documentElement.cloneNode(true);
+      
+      // Ensure the downloaded copy opens with editing mode active and no active OBS states
+      const bodyEl = clone.querySelector('body');
+      if (bodyEl) {
+        bodyEl.classList.remove('obs-mode');
+      }
+      
+      const toastEl = clone.querySelector('#obsToast');
+      if (toastEl) {
+        toastEl.remove();
+      }
+
+      // Bake the state directly into the embeddedState script tag
+      const embeddedEl = clone.querySelector('#embeddedState');
+      if (embeddedEl) {
+        embeddedEl.textContent = JSON.stringify(bakedState);
+      }
+
+      let docContent = '<!DOCTYPE html>\n' + clone.outerHTML;
+
+      // Also directly bake/inject the state object into the JS variable definition
+      const stateRegex = /let\s+state\s*=\s*\{[\s\S]*?\};/;
+      const serializedState = `let state = ${JSON.stringify(bakedState, null, 2)};`;
+      docContent = docContent.replace(stateRegex, serializedState);
+
+      const blob = new Blob([docContent], { type: 'text/html;charset=utf-8' });
       const url = URL.createObjectURL(blob);
+
       const a = document.createElement('a');
       a.href = url;
       a.download = 'clock-timer_overlay_round.html';
       document.body.appendChild(a);
       a.click();
+
       setTimeout(() => {
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
@@ -2786,10 +2962,8 @@
     // INITIALIZATION
     // ==========================================
     window.addEventListener('DOMContentLoaded', () => {
-      resetTimer();
-      applyStyleProperties();
-      applyEdgePositioning();
-      updatePlacementDisplay();
+      loadSetup();
+      syncUIFromState();
     });
   </script>
 </body>
