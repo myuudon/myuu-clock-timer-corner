@@ -1,0 +1,2796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Timer & Clock Overlay  - Corner Ver - from myuu<</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Fredoka:wght@400;600;700&family=Google+Sans+Code:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&family=Nunito:wght@400;700;900&family=Orbitron:wght@500;700;900&family=Quicksand:wght@500;700&family=Share+Tech+Mono&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Theme Palette */
+      --bg-dark: #0e1118;
+      --bg-light: #fff5f4;
+      --bg-sidebar-dark: #161b26;
+      --bg-sidebar-light: #fefbf7;
+      --bg-card: #ffcdc97d;
+      --bg-card-hover: #ffcdc975;
+      --border: #bc8984;
+      --border-light: #e8c4c1;
+      --text: #c96353;
+      --text-muted: #b32813;
+      --brand: #ffa5a5;
+      --brand-hover: #ffbebe;
+      --brand-accent: #eb6383;
+      --accent-cyan: #38bdf8;
+      --radius: 14px;
+      --radius-sm: 8px;
+      --shadow: 0 12px 32px rgba(100, 40, 35, 0.12);
+      --font-ui: 'Google Sans Code', monospace, sans-serif;
+      --font-header: 'Chewy', cursive, system-ui;
+
+      /* Dynamic Edge Widget Custom Properties */
+      --edge-color: #38bdf8;
+      --edge-font: 'Quicksand', sans-serif;
+      --edge-bg: rgba(12, 16, 24, 0.82);
+      --edge-scale: 1.0;
+      --edge-glow: 14px;
+      --edge-border-width: 2px;
+      --edge-border-radius: 12px;
+      --edge-border-color: #38bdf8;
+      --edge-bar-progress: 100%;
+      --edge-shadow-y: 8px;
+      --edge-shadow-blur: 24px;
+      --edge-shadow-opacity: 0.5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-light);
+      color: var(--text);
+      font-family: var(--font-ui);
+      height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      font-size: 0.9rem;
+      user-select: none;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--border); }
+
+    /* Header Bar */
+    .app-header {
+      background-color: var(--bg-sidebar-light);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(112, 74, 68, 0.05);
+      flex-shrink: 0;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      font-size: 1.8rem;
+      filter: drop-shadow(0 2px 6px rgba(235, 99, 131, 0.35));
+    }
+
+    .brand-text h1 {
+      font-family: var(--font-header);
+      font-size: 1.7rem;
+      color: #612922;
+      line-height: 1.1;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-group .edge-badge {
+		font-size: 0.75rem;
+		font-family: var(--font);
+		font-weight: 700;
+		background: linear-gradient(135deg, #ff7b91, #ffa5a5);
+		color: #fff;
+		padding: 4px 10px;
+		border-radius: 20px;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+    }
+
+    .brand-text p {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .btn-primary {
+      background-color: var(--brand);
+      color: #522722;
+      border-color: #f79494;
+    }
+    .btn-primary:hover {
+      background-color: var(--brand-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(255, 165, 165, 0.4);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-card);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover {
+      background-color: var(--bg-card-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-success {
+      background-color: #e0f8e7;
+      color: #1e7e34;
+      border-color: #b1e8be;
+    }
+    .btn-success:hover {
+      background-color: #b1e8be;
+      transform: translateY(-1px);
+    }
+
+    .btn-warning {
+      background-color: #fff4e5;
+      color: #b76e00;
+      border-color: #ffd8a8;
+    }
+    .btn-warning:hover {
+      background-color: #ffe8cc;
+      transform: translateY(-1px);
+    }
+
+    .btn-danger {
+      background-color: #ffe8e8;
+      color: #c92a2a;
+      border-color: #ffc9c9;
+    }
+    .btn-danger:hover {
+      background-color: #ffc9c9;
+    }
+
+    .btn-sm {
+      padding: 5px 9px;
+      font-size: 0.74rem;
+    }
+
+    /* Main Body Layout */
+    .app-body {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 420px;
+      max-width: 420px;
+      background-color: var(--bg-sidebar-light);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      z-index: 10;
+      flex-shrink: 0;
+    }
+
+    .sidebar-tabs {
+      display: flex;
+      background-color: #fff9f8;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 12px 6px;
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      color: var(--text-muted);
+      font-family: var(--font-ui);
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .tab-btn:hover {
+      background-color: rgba(255, 165, 165, 0.1);
+      color: #612922;
+    }
+
+    .tab-btn.active {
+      color: #522722;
+      border-bottom-color: var(--brand-accent);
+      background-color: rgba(255, 165, 165, 0.2);
+    }
+
+    .tab-content {
+      padding: 18px;
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* Section Headers in Tabs */
+    .section-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin: 16px 0 8px 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px dashed var(--border-light);
+      padding-bottom: 4px;
+    }
+    .section-title:first-child {
+      margin-top: 0;
+    }
+
+    .control-row {
+      margin-bottom: 13px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    select, input[type="text"], input[type="number"] {
+      width: 100%;
+      background-color: var(--bg-light);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.82rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    select:focus, input[type="text"]:focus, input[type="number"]:focus {
+      border-color: var(--brand-accent);
+      box-shadow: 0 0 0 3px rgba(235, 99, 131, 0.18);
+    }
+
+    /* Range controls */
+    .range-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--brand-accent);
+      background: #edd3d0;
+      height: 6px;
+      border-radius: 3px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .range-val {
+      font-size: 0.76rem;
+      font-family: monospace;
+      color: var(--text-muted);
+      min-width: 52px;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    /* Toggle Switches */
+    .toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding: 4px 0;
+    }
+
+    .toggle-info strong {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text);
+    }
+
+    .toggle-info span {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 40px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider-switch {
+      position: absolute;
+      cursor: pointer;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: #edd3d0;
+      border: 1px solid var(--border);
+      transition: .25s;
+      border-radius: 22px;
+    }
+
+    .slider-switch:before {
+      position: absolute;
+      content: "";
+      height: 14px;
+      width: 14px;
+      left: 3px;
+      bottom: 3px;
+      background-color: var(--text-muted);
+      transition: .25s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider-switch {
+      background-color: var(--brand);
+      border-color: var(--brand-accent);
+    }
+
+    input:checked + .slider-switch:before {
+      transform: translateX(18px);
+      background-color: #522722;
+    }
+
+    /* Edge Selection Buttons Grid */
+    .edge-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .edge-btn {
+      padding: 10px 4px;
+      background-color: var(--bg-light);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.2s ease;
+    }
+
+    .edge-btn:hover {
+      border-color: var(--brand-accent);
+      background-color: rgba(235, 99, 131, 0.08);
+      transform: translateY(-1px);
+    }
+
+    .edge-btn.active {
+      background-color: #ffdde0;
+      border-color: var(--brand-accent);
+      color: #522722;
+      box-shadow: 0 0 8px rgba(235, 99, 131, 0.3);
+    }
+
+    .edge-btn .edge-icon {
+      font-size: 1.1rem;
+    }
+
+    /* Quick Snap Placement Buttons */
+    .quick-snap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .quick-snap-btn {
+      padding: 6px 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background-color: var(--bg-light);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.15s;
+    }
+    .quick-snap-btn:hover {
+      background-color: var(--brand);
+      color: #522722;
+    }
+
+    /* Edge Style / Form Factor Selector */
+    .style-type-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .style-type-card {
+      background-color: var(--bg-light);
+      border: 2px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 9px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s;
+    }
+
+    .style-type-card:hover {
+      border-color: var(--brand);
+    }
+
+    .style-type-card.active {
+      border-color: var(--brand-accent);
+      background-color: rgba(235, 99, 131, 0.1);
+    }
+
+    .style-type-card strong {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .style-type-card span {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      line-height: 1.2;
+      display: block;
+    }
+
+    /* Timer Setup Card */
+    .timer-setup-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .timer-inputs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+
+    .timer-cell span {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-top: 3px;
+      display: block;
+    }
+
+    .quick-duration-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .quick-dur-btn {
+      padding: 6px 4px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background-color: var(--bg-light);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.15s;
+    }
+    .quick-dur-btn:hover {
+      background-color: var(--brand);
+      color: #522722;
+    }
+
+    /* Color Palette presets */
+    .color-presets-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .color-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .color-dot:hover {
+      transform: scale(1.15);
+    }
+
+    .color-dot.active {
+      border-color: #522722;
+      box-shadow: 0 0 8px rgba(0,0,0,0.4);
+      transform: scale(1.1);
+    }
+
+    /* Theme quick presets */
+    .theme-preset-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .theme-preset-btn {
+      padding: 7px 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background-color: var(--bg-light);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      color: var(--text);
+      text-align: center;
+      transition: all 0.15s;
+    }
+    .theme-preset-btn:hover {
+      background-color: var(--bg-card-hover);
+      border-color: var(--brand-accent);
+    }
+
+    /* Quick OBS Stream Guide box */
+    .guide-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 0.75rem;
+      line-height: 1.4;
+	  margin-top: auto;
+      padding: 12px;
+	}
+    .guide-box strong {
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 4px;
+    }
+	
+	.setup-steps {
+      list-style-type: none;
+    }
+
+    .setup-steps li {
+      font-size: 0.84rem;
+      line-height: 1.45;
+      margin-bottom: 12px;
+      color: var(--text);
+      position: relative;
+      padding-left: 22px;
+    }
+
+    .setup-steps li::before {
+      content: "✦";
+      color: #eb6383;
+      font-weight: bold;
+      font-size: 1rem;
+      position: absolute;
+      left: 4px;
+      top: -1px;
+    }
+
+    .setup-steps strong {
+      color: var(--text-muted);
+    }
+
+    .setup-steps code {
+      background-color: #ffcdc960;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: var(--font);
+      font-size: 0.8em;
+      border: 1px solid var(--border);
+    }
+
+    /* Workspace / Preview Area */
+    .main-workspace {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background-color: #0b0e14;
+      position: relative;
+    }
+
+    .workspace-toolbar {
+      background-color: var(--bg-sidebar-light);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 5;
+      flex-shrink: 0;
+    }
+
+    .toolbar-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toolbar-badge {
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 2px 7px;
+      border-radius: 10px;
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+
+    .backdrop-picker {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bg-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .bg-circle:hover { transform: scale(1.15); }
+    .bg-circle.active { border-color: var(--brand-accent); box-shadow: 0 0 6px var(--brand-accent); }
+    .bg-dark-opt { background: #0c0d12; }
+    .bg-greenscreen-opt { background: #00b140; }
+    .bg-stream-mock-opt { background: linear-gradient(135deg, #1e1b4b, #312e81); }
+
+    /* Screen Container */
+    .screen-container {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow: hidden;
+      position: relative;
+      background: #fefbf7d9;
+    }
+
+    /* Virtual Screen 16:9 Display */
+    .virtual-screen {
+      width: 100%;
+      aspect-ratio: 16/9;
+      max-width: 980px;
+      background-color: #000;
+      border-radius: var(--radius);
+      box-shadow: inset 0 0 0 2px #334155, 0 20px 50px rgba(0, 0, 0, 0.7);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .virtual-screen.bg-dark { background-color: #0a0c10 !important; }
+    .virtual-screen.bg-greenscreen { background-color: #00b140 !important; }
+    .virtual-screen.bg-mockstream {
+      background: linear-gradient(to bottom, rgba(15,23,42,0.8), rgba(15,23,42,0.95)), repeating-linear-gradient(45deg, #1e293b 0, #1e293b 20px, #0f172a 20px, #0f172a 40px) !important;
+    }
+
+    /* Mock Stream Elements */
+    .mock-stream-content {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      pointer-events: none;
+      color: rgba(255, 255, 255, 0.15);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    .mock-stream-content span { font-size: 2.2rem; }
+    .mock-stream-content small { font-size: 0.75rem; letter-spacing: 0.15em; margin-top: 4px; }
+
+    /* Edge Interactive Screen Border Markers (Click to switch edge!) */
+    .edge-click-zone {
+      position: absolute;
+      z-index: 15;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.2s, background-color 0.2s;
+      cursor: pointer;
+    }
+    .virtual-screen:hover .edge-click-zone {
+      opacity: 0.45;
+    }
+    .edge-click-zone:hover {
+      opacity: 1 !important;
+      background: rgba(235, 99, 131, 0.25) !important;
+    }
+
+    .edge-zone-top {
+      top: 0; left: 0; right: 0; height: 18px;
+      border-bottom: 2px dashed rgba(235, 99, 131, 0.6);
+    }
+    .edge-zone-bottom {
+      bottom: 0; left: 0; right: 0; height: 18px;
+      border-top: 2px dashed rgba(235, 99, 131, 0.6);
+    }
+    .edge-zone-left {
+      top: 0; bottom: 0; left: 0; width: 18px;
+      border-right: 2px dashed rgba(235, 99, 131, 0.6);
+    }
+    .edge-zone-right {
+      top: 0; bottom: 0; right: 0; width: 18px;
+      border-left: 2px dashed rgba(235, 99, 131, 0.6);
+    }
+
+    .edge-zone-label {
+      font-size: 0.65rem;
+      background: rgba(0,0,0,0.85);
+      color: #fff;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-family: var(--font-ui);
+      pointer-events: none;
+    }
+
+    /* Screen Viewport containing the actual widget overlay */
+    .overlay-viewport {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    /* ======================================================== */
+    /* THE SCREEN EDGE HUD COMPONENT                            */
+    /* ======================================================== */
+    .edge-hud-wrapper {
+      position: absolute;
+      pointer-events: auto;
+      transform-origin: center center;
+      transition: transform 0.1s ease, color 0.15s, border-color 0.15s, box-shadow 0.15s;
+      cursor: grab;
+      user-select: none;
+    }
+    .edge-hud-wrapper.edge-top { transform-origin: top center !important; }
+    .edge-hud-wrapper.edge-bottom { transform-origin: bottom center !important; }
+    .edge-hud-wrapper.edge-left { transform-origin: left center !important; }
+    .edge-hud-wrapper.edge-right { transform-origin: right center !important; }
+
+
+
+    .edge-hud-wrapper:active {
+      cursor: grabbing;
+    }
+
+    /* Core Edge Widget Container */
+    .edge-widget {
+      font-family: var(--edge-font);
+      color: var(--edge-color);
+      background-color: var(--edge-bg);
+      border: var(--edge-border-width) solid var(--edge-border-color);
+      border-radius: var(--edge-border-radius);
+      box-shadow: 0 0 var(--edge-glow) var(--edge-border-color), 0 var(--edge-shadow-y) var(--edge-shadow-blur) rgba(0, 0, 0, var(--edge-shadow-opacity));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 8px 18px;
+      position: relative;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .edge-hud-content {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transform-origin: center center;
+      transition: transform 0.1s ease;
+    }
+
+    .vertical-stack .edge-hud-content,
+    .form-banner.edge-left .edge-hud-content,
+    .form-banner.edge-right .edge-hud-content {
+      flex-direction: column;
+      text-align: center;
+      gap: 6px;
+    }
+
+    /* Core Edge Widget Container */
+    .edge-status-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      flex-shrink: 0;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--edge-color);
+      box-shadow: 0 0 8px var(--edge-color);
+      animation: pulseAnimation 1.6s infinite ease-in-out;
+    }
+
+    @keyframes pulseAnimation {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.8); }
+    }
+
+    /* Header & Footer texts in HUD */
+    .edge-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--edge-color);
+      filter: drop-shadow(0 0 2px var(--edge-border-color));
+      opacity: 0.9;
+    }
+
+    /* Time Display Digits */
+    .edge-digits {
+      font-size: var(--edge-digits-size, 2rem);
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      text-shadow: 0 0 var(--edge-glow) var(--edge-color);
+      line-height: 1;
+    }
+
+    /* Divider styles for Edge HUD */
+    /* Horizontal Layout Dividers */
+    .edge-widget.dividers-solid .edge-tag { border-right: 1px solid rgba(255, 255, 255, 0.25); padding-right: 12px; }
+    .edge-widget.dividers-solid .edge-subline:not(:empty) { border-left: 1px solid rgba(255, 255, 255, 0.25); padding-left: 12px; }
+    
+    .edge-widget.dividers-dashed .edge-tag { border-right: 1px dashed rgba(255, 255, 255, 0.25); padding-right: 12px; }
+    .edge-widget.dividers-dashed .edge-subline:not(:empty) { border-left: 1px dashed rgba(255, 255, 255, 0.25); padding-left: 12px; }
+    
+    .edge-widget.dividers-dotted .edge-tag { border-right: 1px dotted rgba(255, 255, 255, 0.25); padding-right: 12px; }
+    .edge-widget.dividers-dotted .edge-subline:not(:empty) { border-left: 1px dotted rgba(255, 255, 255, 0.25); padding-left: 12px; }
+
+    /* Vertical/Stacked Layout Dividers */
+    .vertical-stack .edge-widget.dividers-solid .edge-tag,
+    .form-banner.edge-left .edge-widget.dividers-solid .edge-tag,
+    .form-banner.edge-right .edge-widget.dividers-solid .edge-tag {
+      border-right: none; padding-right: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.25); padding-bottom: 6px; width: 100%; text-align: center;
+    }
+    .vertical-stack .edge-widget.dividers-solid .edge-subline:not(:empty),
+    .form-banner.edge-left .edge-widget.dividers-solid .edge-subline:not(:empty),
+    .form-banner.edge-right .edge-widget.dividers-solid .edge-subline:not(:empty) {
+      border-left: none; padding-left: 0; border-top: 1px solid rgba(255, 255, 255, 0.25); padding-top: 6px; width: 100%; text-align: center;
+    }
+
+    .vertical-stack .edge-widget.dividers-dashed .edge-tag,
+    .form-banner.edge-left .edge-widget.dividers-dashed .edge-tag,
+    .form-banner.edge-right .edge-widget.dividers-dashed .edge-tag {
+      border-right: none; padding-right: 0; border-bottom: 1px dashed rgba(255, 255, 255, 0.25); padding-bottom: 6px; width: 100%; text-align: center;
+    }
+    .vertical-stack .edge-widget.dividers-dashed .edge-subline:not(:empty),
+    .form-banner.edge-left .edge-widget.dividers-dashed .edge-subline:not(:empty),
+    .form-banner.edge-right .edge-widget.dividers-dashed .edge-subline:not(:empty) {
+      border-left: none; padding-left: 0; border-top: 1px dashed rgba(255, 255, 255, 0.25); padding-top: 6px; width: 100%; text-align: center;
+    }
+
+    .vertical-stack .edge-widget.dividers-dotted .edge-tag,
+    .form-banner.edge-left .edge-widget.dividers-dotted .edge-tag,
+    .form-banner.edge-right .edge-widget.dividers-dotted .edge-tag {
+      border-right: none; padding-right: 0; border-bottom: 1px dotted rgba(255, 255, 255, 0.25); padding-bottom: 6px; width: 100%; text-align: center;
+    }
+    .vertical-stack .edge-widget.dividers-dotted .edge-subline:not(:empty),
+    .form-banner.edge-left .edge-widget.dividers-dotted .edge-subline:not(:empty),
+    .form-banner.edge-right .edge-widget.dividers-dotted .edge-subline:not(:empty) {
+      border-left: none; padding-left: 0; border-top: 1px dotted rgba(255, 255, 255, 0.25); padding-top: 6px; width: 100%; text-align: center;
+    }
+
+    .edge-digits .ampm {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-left: 6px;
+      opacity: 0.85;
+    }
+
+    .edge-digits .ms-digits {
+      font-size: 1.15rem;
+      opacity: 0.8;
+      font-family: monospace;
+      margin-left: 2px;
+    }
+
+    /* Secondary subline (Date / Lap info / Custom message) */
+    .edge-subline {
+      font-size: 0.75rem;
+      font-weight: 600;
+      opacity: 0.85;
+      letter-spacing: 0.02em;
+    }
+
+    /* Split flip & digit animation structures */
+    .digit-char, .digit-sep {
+      display: inline-block;
+      position: relative;
+    }
+
+    .digit-char.changed.anim-fade {
+      animation: digit-fade-anim 0.22s ease-out forwards;
+    }
+    @keyframes digit-fade-anim {
+      0% { opacity: 0; filter: blur(1.5px); transform: scale(0.9); }
+      100% { opacity: 1; filter: blur(0); transform: scale(1); }
+    }
+
+    .digit-char.changed.anim-slide-up {
+      animation: digit-slide-up-anim 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+    @keyframes digit-slide-up-anim {
+      0% { transform: translateY(8px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+
+    .digit-char.changed.anim-slide-down {
+      animation: digit-slide-down-anim 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+    @keyframes digit-slide-down-anim {
+      0% { transform: translateY(-8px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+
+    .digit-char.changed.anim-zoom {
+      animation: digit-zoom-anim 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+    @keyframes digit-zoom-anim {
+      0% { transform: scale(1.3); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .digit-char.changed.anim-glitch {
+      animation: digit-glitch-anim 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+    @keyframes digit-glitch-anim {
+      0% { transform: skewX(-20deg) translateX(-6px); filter: brightness(2); opacity: 0; }
+      50% { transform: skewX(10deg) translateX(3px); }
+      100% { transform: skewX(0deg) translateX(0); opacity: 1; }
+    }
+
+    /* ======================================================== */
+    /* FORM FACTORS / DOCK STYLES                               */
+    /* ======================================================== */
+
+    /* 1. Docked Edge Notch / Tab: Flattens against the touching border */
+    .form-notch.edge-top .edge-widget {
+      border-top: none;
+      border-top-left-radius: 0;
+      border-top-right-radius: 0;
+    }
+    .form-notch.edge-bottom .edge-widget {
+      border-bottom: none;
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+    .form-notch.edge-left .edge-widget {
+      border-left: none;
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+    }
+    .form-notch.edge-right .edge-widget {
+      border-right: none;
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+
+    /* 2. Floating Edge Pill: Rounded capsule with gentle edge shadow */
+    .form-pill .edge-widget {
+      border-radius: 30px;
+      padding: 8px 22px;
+    }
+
+    /* 3. Full-Edge Banner Strip: Spans 100% across the edge */
+    .form-banner.edge-top, .form-banner.edge-bottom {
+      width: 100% !important;
+      left: 0 !important;
+      right: 0 !important;
+      transform-origin: center center;
+    }
+    .form-banner.edge-top .edge-widget, .form-banner.edge-bottom .edge-widget {
+      width: 100%;
+      border-radius: 0;
+      border-left: none;
+      border-right: none;
+      justify-content: var(--banner-justify, center);
+      padding: 7px 7px;
+    }
+    .form-banner.edge-top .edge-widget { border-top: none; }
+    .form-banner.edge-bottom .edge-widget { border-bottom: none; }
+
+    .form-banner.edge-left, .form-banner.edge-right {
+      height: 100% !important;
+      top: 0 !important;
+      bottom: 0 !important;
+    }
+    .form-banner.edge-left .edge-widget, .form-banner.edge-right .edge-widget {
+      height: 100%;
+      border-radius: 0;
+      border-top: none;
+      border-bottom: none;
+      flex-direction: column;
+      justify-content: var(--banner-justify, center);
+      padding: 7px 7px;
+    }
+    .form-banner.edge-left .edge-widget { border-left: none; }
+    .form-banner.edge-right .edge-widget { border-right: none; }
+
+    /* 4. Minimalist Edge Ticker: Ultra-thin clean aesthetic */
+    .form-minimal .edge-widget {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      padding: 4px 10px;
+    }
+    .form-minimal.edge-top .edge-widget {
+      border-bottom: 2px solid var(--edge-border-color);
+      border-radius: 0;
+    }
+    .form-minimal.edge-bottom .edge-widget {
+      border-top: 2px solid var(--edge-border-color);
+      border-radius: 0;
+    }
+    .form-minimal.edge-left .edge-widget {
+      border-right: 2px solid var(--edge-border-color);
+      border-radius: 0;
+    }
+    .form-minimal.edge-right .edge-widget {
+      border-left: 2px solid var(--edge-border-color);
+      border-radius: 0;
+    }
+
+    /* Vertical Stack format for Left/Right edge */
+    .vertical-stack .edge-widget {
+      flex-direction: column;
+      text-align: center;
+      gap: 6px;
+      padding: 14px 10px;
+    }
+
+    /* ======================================================== */
+    /* OBS FULLSCREEN TRANSPARENT OVERLAY MODE                  */
+    /* ======================================================== */
+    body.obs-mode {
+      background: transparent !important;
+    }
+
+    body.obs-mode .app-header,
+    body.obs-mode .sidebar,
+    body.obs-mode .workspace-toolbar,
+    body.obs-mode .edge-click-zone,
+    body.obs-mode .mock-stream-content {
+      display: none !important;
+    }
+
+    body.obs-mode .screen-container {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      width: 100vw;
+      height: 100vh;
+      padding: 0 !important;
+      margin: 0 !important;
+      background: transparent !important;
+      z-index: 9999;
+    }
+
+    body.obs-mode .virtual-screen {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      width: 100vw;
+      height: 100vh;
+      border: none !important;
+      border-radius: 0 !important;
+      background-color: transparent !important;
+      box-shadow: none !important;
+      max-width: none !important;
+      aspect-ratio: auto !important;
+    }
+
+    body.obs-mode .virtual-screen.bg-greenscreen {
+      background-color: #00b140 !important;
+    }
+
+    /* Floating Exit Overlay button in OBS mode */
+    .exit-obs-btn {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(120px);
+      z-index: 100000;
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+    }
+
+    body.obs-mode:hover .exit-obs-btn,
+    .exit-obs-btn:focus-visible {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* OBS Mode Toast Indicator */
+    .obs-indicator-toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #fefbf9;
+      border: 1px solid var(--border);
+      padding: 10px 22px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+      z-index: 100000;
+      pointer-events: none;
+      animation: toastFade 4.5s forwards;
+    }
+
+    @keyframes toastFade {
+      0% { opacity: 0; transform: translate(-50%, -15px); }
+      12% { opacity: 1; transform: translate(-50%, 0); }
+      85% { opacity: 1; }
+      100% { opacity: 0; transform: translate(-50%, -15px); }
+    }
+
+    /* Setup Modal */
+    .setup-modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-color: rgba(14, 17, 24, 0.85);
+      z-index: 99999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .setup-modal-card {
+      background-color: var(--bg-sidebar-light);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 620px;
+      width: 100%;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+      overflow: hidden;
+      animation: modalPop 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes modalPop {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .setup-steps-list {
+      list-style-type: none;
+      padding: 0;
+    }
+
+    .setup-steps-list li {
+      font-size: 0.83rem;
+      line-height: 1.45;
+      margin-bottom: 12px;
+      color: var(--text);
+      position: relative;
+      padding-left: 24px;
+    }
+
+    .setup-steps-list li::before {
+      content: "✦";
+      color: var(--brand-accent);
+      font-weight: bold;
+      position: absolute;
+      left: 4px;
+      top: -1px;
+    }
+
+    .setup-steps-list strong {
+      color: var(--text-muted);
+    }
+
+    .setup-steps-list code {
+      background-color: rgba(255, 205, 201, 0.4);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: var(--font-ui);
+      font-size: 0.85em;
+      border: 1px solid var(--border-light);
+    }
+
+    /* Edge Guide Lines on Preview */
+    .edge-guide-indicator {
+      position: absolute;
+      background: rgba(235, 99, 131, 0.4);
+      pointer-events: none;
+      z-index: 12;
+      display: none;
+	  
+    }
+	
+	.brand-text sup {
+    font-size: 0.45em;
+    color: #ff5689;
+    margin-left: 2px;
+}
+  </style>
+</head>
+<body>
+
+  <!-- App Header -->
+  <header class="app-header">
+    <div class="brand-group">
+      <span class="brand-icon">🧭</span>
+      <div class="brand-text">
+        <h1>This is a ~Clock and Timers, Corner Ver~ <sup>from myuu</sup></h1>
+        <p>A simple  clock, countdown timer &amp; stopwatch, this time on corners!</p>
+      </div>
+	  <span class="edge-badge">Ver 1</span>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-secondary" onclick="downloadAsHtml()" title="Download standalone HTML file">
+        <span>📥</span> Download .HTML
+      </button>
+      <button class="btn btn-secondary" onclick="toggleSetupModal()">
+        <span>⚙️</span> Setup Guide
+      </button>
+      <button class="btn btn-primary" onclick="enterObsMode()">
+        <span>🖥️</span> Enter OBS Overlay Mode
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Body -->
+  <div class="app-body">
+    <!-- Configurator Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-tabs">
+        <button class="tab-btn active" id="tab-edge-btn" onclick="switchTab('edge')">
+          <span>📐</span> Edge Dock
+        </button>
+        <button class="tab-btn" id="tab-timer-btn" onclick="switchTab('timer')">
+          <span>⏲️</span> Timer
+        </button>
+        <button class="tab-btn" id="tab-clock-btn" onclick="switchTab('clock')">
+          <span>🕒</span> Clock
+        </button>
+        <button class="tab-btn" id="tab-stopwatch-btn" onclick="switchTab('stopwatch')">
+          <span>⏱️</span> Stopwatch
+        </button>
+        <button class="tab-btn" id="tab-style-btn" onclick="switchTab('style')">
+          <span>🎨</span> Style
+        </button>
+      </div>
+
+      <!-- 1. EDGE DOCK & PLACEMENT TAB -->
+      <div class="tab-content active" id="edge-tab">
+        <div class="section-title">
+          <span>📍</span> 1. Select Screen Edge
+        </div>
+        
+        <div class="edge-selector-grid">
+          <button class="edge-btn active" id="edgeBtn-top" onclick="selectEdge('top')">
+            <span class="edge-icon">⬆️</span>
+            <span>TOP</span>
+          </button>
+          <button class="edge-btn" id="edgeBtn-bottom" onclick="selectEdge('bottom')">
+            <span class="edge-icon">⬇️</span>
+            <span>BOTTOM</span>
+          </button>
+          <button class="edge-btn" id="edgeBtn-left" onclick="selectEdge('left')">
+            <span class="edge-icon">⬅️</span>
+            <span>LEFT</span>
+          </button>
+          <button class="edge-btn" id="edgeBtn-right" onclick="selectEdge('right')">
+            <span class="edge-icon">➡️</span>
+            <span>RIGHT</span>
+          </button>
+        </div>
+
+        <div class="section-title">
+          <span>🎚️</span> 2. Edge Placement Slider
+        </div>
+
+        <div class="control-row">
+          <label id="sliderPlacementLabel" for="edgePositionSlider">Placement Along Edge (Horizontal: Left to Right)</label>
+          <div class="range-container">
+            <input type="range" id="edgePositionSlider" min="0" max="100" step="1" value="50" oninput="onPlacementSliderChange(this.value)">
+            <span class="range-val" id="edgePositionVal">50% (Center)</span>
+          </div>
+          
+          <div class="quick-snap-grid">
+            <button class="quick-snap-btn" id="snapStartBtn" onclick="snapPlacement(0)">Left (0%)</button>
+            <button class="quick-snap-btn" id="snapCenterBtn" onclick="snapPlacement(50)">Center (50%)</button>
+            <button class="quick-snap-btn" id="snapEndBtn" onclick="snapPlacement(100)">Right (100%)</button>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <label for="edgeInsetSlider">Distance from Edge (Inset Margin)</label>
+          <div class="range-container">
+            <input type="range" id="edgeInsetSlider" min="0" max="60" step="2" value="0" oninput="onEdgeInsetChange(this.value)">
+            <span class="range-val" id="edgeInsetVal">0px (Flush)</span>
+          </div>
+        </div>
+
+        <div class="section-title">
+          <span>🏷️</span> 3. Docking Form Factor
+        </div>
+
+        <div class="style-type-grid">
+          <div class="style-type-card active" id="formCard-notch" onclick="selectFormFactor('notch')">
+            <strong>Edge Notch Tab</strong>
+            <span>Hugs flush to screen border</span>
+          </div>
+          <div class="style-type-card" id="formCard-pill" onclick="selectFormFactor('pill')">
+            <strong>Floating Pill</strong>
+            <span>Curved capsule with glow</span>
+          </div>
+          <div class="style-type-card" id="formCard-banner" onclick="selectFormFactor('banner')">
+            <strong>Full Edge Strip</strong>
+            <span>Spans edge-to-edge</span>
+          </div>
+          <div class="style-type-card" id="formCard-minimal" onclick="selectFormFactor('minimal')">
+            <strong>Minimalist Line</strong>
+            <span>Frameless border accent</span>
+          </div>
+        </div>
+
+        <div class="toggle-row" id="verticalStackToggleRow" style="display: none;">
+          <div class="toggle-info">
+            <strong>Vertical Stack Layout</strong>
+            <span>Stack digits vertically for side columns</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="verticalStackToggle" onchange="toggleVerticalStack(this.checked)">
+            <span class="slider-switch"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- 2. COUNTDOWN TIMER TAB -->
+      <div class="tab-content" id="timer-tab">
+        <div class="section-title">
+          <span>⏳</span> Set Timer Duration
+        </div>
+
+        <div class="timer-setup-box">
+          <div class="timer-inputs-grid">
+            <div class="timer-cell">
+              <input type="number" id="timer-h" min="0" max="99" value="0" onchange="resetTimerFromInputs()">
+              <span>Hours</span>
+            </div>
+            <div class="timer-cell">
+              <input type="number" id="timer-m" min="0" max="59" value="5" onchange="resetTimerFromInputs()">
+              <span>Mins</span>
+            </div>
+            <div class="timer-cell">
+              <input type="number" id="timer-s" min="0" max="59" value="0" onchange="resetTimerFromInputs()">
+              <span>Secs</span>
+            </div>
+          </div>
+
+          <div class="quick-duration-grid">
+            <button class="quick-dur-btn" onclick="adjustTimerDuration(60)">+1 Min</button>
+            <button class="quick-dur-btn" onclick="adjustTimerDuration(300)">+5 Min</button>
+            <button class="quick-dur-btn" onclick="adjustTimerDuration(600)">+10 Min</button>
+            <button class="quick-dur-btn" onclick="adjustTimerDuration(900)">+15 Min</button>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 8px; margin-bottom: 16px;">
+          <button class="btn btn-success" style="flex: 1;" id="timer-play-btn" onclick="toggleTimer()">
+            <span>▶️</span> Start
+          </button>
+          <button class="btn btn-secondary" style="flex: 1;" onclick="resetTimer()">
+            <span>🔄</span> Reset
+          </button>
+        </div>
+
+        <div class="control-row">
+          <label for="timerLabel">Timer Edge Label</label>
+          <input type="text" id="timerLabel" value="Starting in:" placeholder="e.g., Starting Soon, Intermission" oninput="updateTimerLabel(this.value)">
+        </div>
+
+        <div class="control-row">
+          <label for="timerFinishMsg">When Finished, Show Message</label>
+          <input type="text" id="timerFinishMsg" value="STREAM IS LIVE!" placeholder="e.g., LIVE NOW!" oninput="updateFinishMsg(this.value)">
+        </div>
+      </div>
+
+      <!-- 3. CLOCK TAB -->
+      <div class="tab-content" id="clock-tab">
+        <div class="section-title">
+          <span>🕒</span> Clock Settings
+        </div>
+
+        <div class="control-row">
+          <label for="clockTimezone">Timezone / Location</label>
+          <select id="clockTimezone" onchange="updateClockSettings()">
+            <option value="local">Local System Time</option>
+            <option value="UTC">UTC (Coordinated Universal Time)</option>
+            <option value="America/New_York">New York (EST/EDT)</option>
+            <option value="America/Los_Angeles">Los Angeles (PST/PDT)</option>
+            <option value="Europe/London">London (GMT/BST)</option>
+            <option value="Asia/Tokyo">Tokyo (JST)</option>
+            <option value="Asia/Manila">Manila / Singapore (PHT/SGT)</option>
+            <option value="Australia/Sydney">Sydney (AEST/AEDT)</option>
+          </select>
+        </div>
+
+        <div class="toggle-row">
+          <div class="toggle-info">
+            <strong>12-Hour Format</strong>
+            <span>Show AM / PM indicator</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="clock12h" checked onchange="updateClockSettings()">
+            <span class="slider-switch"></span>
+          </label>
+        </div>
+
+        <div class="toggle-row">
+          <div class="toggle-info">
+            <strong>Display Seconds</strong>
+            <span>Show ticking seconds</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="clockSeconds" checked onchange="updateClockSettings()">
+            <span class="slider-switch"></span>
+          </label>
+        </div>
+
+        <div class="toggle-row">
+          <div class="toggle-info">
+            <strong>Display Date Subline</strong>
+            <span>Show calendar date beside/below time</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="clockDateToggle" checked onchange="updateClockSettings()">
+            <span class="slider-switch"></span>
+          </label>
+        </div>
+
+        <div class="control-row" id="dateFormatRow">
+          <label for="clockDateFormat">Date Format</label>
+          <select id="clockDateFormat" onchange="updateClockSettings()">
+            <option value="short" selected>Short Month (Oct 24, 2026)</option>
+            <option value="weekday">Weekday + Date (Sat, Oct 24)</option>
+            <option value="dayMonth">Day Month (24 Oct 2026)</option>
+            <option value="iso">ISO Date (2026-10-24)</option>
+            <option value="slashed">US Slashed (10/24/2026)</option>
+          </select>
+        </div>
+
+        <div class="control-row">
+          <label for="clockLabel">Clock Edge Label</label>
+          <input type="text" id="clockLabel" value="Local Time" placeholder="e.g., Local Time, Current Time" oninput="updateClockLabel(this.value)">
+        </div>
+      </div>
+
+      <!-- 4. STOPWATCH TAB -->
+      <div class="tab-content" id="stopwatch-tab">
+        <div class="section-title">
+          <span>⏱️</span> Stopwatch Controls
+        </div>
+
+        <div style="display: flex; gap: 8px; margin-bottom: 16px;">
+          <button class="btn btn-success" style="flex: 1;" id="stopwatch-play-btn" onclick="toggleStopwatch()">
+            <span>▶️</span> Start
+          </button>
+          <button class="btn btn-secondary" style="flex: 1;" onclick="resetStopwatch()">
+            <span>🔄</span> Reset
+          </button>
+        </div>
+
+        <div class="control-row">
+          <label for="stopwatchLabel">Stopwatch Edge Label</label>
+          <input type="text" id="stopwatchLabel" value="Stopwatch" oninput="updateStopwatchLabel(this.value)">
+        </div>
+
+      </div>
+
+      <!-- 5. STYLE & AESTHETICS TAB -->
+      <div class="tab-content" id="style-tab">
+        <div class="section-title">
+          <span>🎨</span> Quick Themes
+        </div>
+
+        <div class="theme-preset-grid">
+          <button class="theme-preset-btn" onclick="applyPresetTheme('cyber')">Cyber Cyan</button>
+          <button class="theme-preset-btn" onclick="applyPresetTheme('warm-pink')">Cozy Pink</button>
+          <button class="theme-preset-btn" onclick="applyPresetTheme('neon-purple')">Neon Violet</button>
+          <button class="theme-preset-btn" onclick="applyPresetTheme('emerald')">Emerald Mint</button>
+          <button class="theme-preset-btn" onclick="applyPresetTheme('sunset')">Sunset Gold</button>
+          <button class="theme-preset-btn" onclick="applyPresetTheme('pure-white')">Minimal White</button>
+        </div>
+
+        <div class="section-title">
+          <span>✨</span> Edge Accent Color
+        </div>
+
+        <div class="color-presets-row">
+          <span class="color-dot active" style="background-color: #38bdf8;" onclick="setColor('#38bdf8', this)"></span>
+          <span class="color-dot" style="background-color: #f43f5e;" onclick="setColor('#f43f5e', this)"></span>
+          <span class="color-dot" style="background-color: #a855f7;" onclick="setColor('#a855f7', this)"></span>
+          <span class="color-dot" style="background-color: #10b981;" onclick="setColor('#10b981', this)"></span>
+          <span class="color-dot" style="background-color: #f59e0b;" onclick="setColor('#f59e0b', this)"></span>
+          <span class="color-dot" style="background-color: #ffffff;" onclick="setColor('#ffffff', this)"></span>
+        </div>
+
+        <div style="display: flex; gap: 8px; align-items: center; margin-bottom: 14px;">
+          <input type="color" id="customColorInput" value="#38bdf8" oninput="setColor(this.value)" style="width: 44px; height: 32px; cursor: pointer; border-radius: 4px; border: 1px solid var(--border); background: none;">
+          <span style="font-size: 0.8rem; color: var(--text-muted); font-family: monospace;" id="colorHexText">#38bdf8</span>
+        </div>
+
+        <div class="section-title">
+          <span>🔤</span> Font &amp; Animations
+        </div>
+
+        <div class="control-row">
+          <label for="fontSelect">Typography</label>
+          <select id="fontSelect" onchange="updateStyleProperty('font', this.value)">
+            <option value="'Quicksand', sans-serif" selected>Cute Rounded (Quicksand)</option>
+            <option value="'Orbitron', monospace">Sci-Fi Cyber (Orbitron)</option>
+            <option value="'Inter', sans-serif">Modern Clean (Inter)</option>
+            <option value="'Fredoka', sans-serif">Playful Bubbly (Fredoka)</option>
+            <option value="'Nunito', sans-serif">Warm Soft (Nunito)</option>
+            <option value="'JetBrains Mono', monospace">Terminal Code (JetBrains Mono)</option>
+            <option value="'Share Tech Mono', monospace">Digital LED (Tech Mono)</option>
+            <option value="'Space Grotesk', sans-serif">Geometric Edge (Space Grotesk)</option>
+          </select>
+        </div>
+
+        <div class="control-row">
+          <label for="fontSizeSlider">Digit Font Size</label>
+          <div class="range-container">
+            <input type="range" id="fontSizeSlider" min="1.0" max="4.0" step="0.1" value="2.0" oninput="updateStyleProperty('fontSize', this.value)">
+            <span class="range-val" id="fontSizeVal">2.0rem</span>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <label for="dividerSelect">Widget Separator Lines</label>
+          <select id="dividerSelect" onchange="updateStyleProperty('dividers', this.value)">
+            <option value="none">None (Frameless)</option>
+            <option value="solid" selected>Solid Lines</option>
+            <option value="dashed">Dashed Lines</option>
+            <option value="dotted">Dotted Lines</option>
+          </select>
+        </div>
+
+        <div class="control-row">
+          <label for="animSelect">Digit Change Transition</label>
+          <select id="animSelect">
+            <option value="fade" selected>Smooth Fade</option>
+            <option value="slide-up">Slide Up</option>
+            <option value="slide-down">Slide Down</option>
+            <option value="zoom">Zoom Pop</option>
+            <option value="glitch">Glitch Flicker</option>
+            <option value="none">None (Instant Tick)</option>
+          </select>
+        </div>
+
+        <div class="section-title">
+          <span>📐</span> Sizing &amp; Glow
+        </div>
+
+        <div class="control-row">
+          <label for="scaleSlider">HUD Scale</label>
+          <div class="range-container">
+            <input type="range" id="scaleSlider" min="0.6" max="1.8" step="0.05" value="1.0" oninput="updateStyleProperty('scale', this.value)">
+            <span class="range-val" id="scaleVal">1.0x</span>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <label for="glowSlider">Neon Glow Spread</label>
+          <div class="range-container">
+            <input type="range" id="glowSlider" min="0" max="30" step="2" value="14" oninput="updateStyleProperty('glow', this.value)">
+            <span class="range-val" id="glowVal">14px</span>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <label for="bgOpacitySlider">Backplate Opacity</label>
+          <div class="range-container">
+            <input type="range" id="bgOpacitySlider" min="0" max="100" step="5" value="82" oninput="updateStyleProperty('bgOpacity', this.value)">
+            <span class="range-val" id="bgOpacityVal">82%</span>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <label for="bgColorInput">Backplate Base Color</label>
+          <div style="display: flex; gap: 8px; align-items: center; margin-bottom: 12px;">
+            <input type="color" id="bgColorInput" value="#0c1018" oninput="updateStyleProperty('bgColor', this.value)" style="width: 44px; height: 32px; cursor: pointer; border-radius: 4px; border: 1px solid var(--border); background: none;">
+            <span style="font-size: 0.8rem; color: var(--text-muted); font-family: monospace;" id="bgColorHexText">#0c1018</span>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <label for="shadowYSlider">Shadow Vertical Offset (Y)</label>
+          <div class="range-container">
+            <input type="range" id="shadowYSlider" min="0" max="30" step="1" value="8" oninput="updateStyleProperty('shadowY', this.value)">
+            <span class="range-val" id="shadowYVal">8px</span>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <label for="shadowBlurSlider">Shadow Blur Radius</label>
+          <div class="range-container">
+            <input type="range" id="shadowBlurSlider" min="0" max="50" step="1" value="24" oninput="updateStyleProperty('shadowBlur', this.value)">
+            <span class="range-val" id="shadowBlurVal">24px</span>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <label for="shadowOpacitySlider">Shadow Opacity</label>
+          <div class="range-container">
+            <input type="range" id="shadowOpacitySlider" min="0" max="100" step="5" value="50" oninput="updateStyleProperty('shadowOpacity', this.value)">
+            <span class="range-val" id="shadowOpacityVal">50%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick OBS Guide inside sidebar footer -->
+      <div class="guide-box">
+		<b>💡 Stream Setup Tip:</b><br><br>
+        <ul class="setup-steps">
+		   <li>  Pick an edge (Top, Bottom, Left, Right), drag the slider to place it exactly where it doesn't obstruct your gameplay or stream webcam, then click <b>Enter OBS Overlay Mode</b>!</li>
+          <li>Adjust colors and re-order accounts.</li>
+          <li>Your settings are saved locally but I do recommend to just download the HTML.</li>
+          <li>Set screen backdrop to <b>Chroma Key</b> or <b>Other Color</b> before overlay capture.</li>
+			<br>
+		  <li>It should work for OBS Studio &amp; XSplit.</li>
+		  <li>But if it doesn't work, then let me know!</li>
+		  <li>I'll do more, if I got bored
+		</li>
+		</ul>
+		
+      </div>
+    </aside>
+
+    <!-- Workspace Preview Area -->
+    <main class="main-workspace">
+      <div class="workspace-toolbar">
+        <div class="toolbar-title">
+          <span>🖥️</span> Screen Preview Monitor
+          <span class="toolbar-badge" id="currentEdgeBadge">Docked: TOP</span>
+        </div>
+        <div class="backdrop-picker">
+          <span style="font-size: 0.75rem; color: var(--text-muted);">Backdrop:</span>
+          <div class="bg-circle bg-dark-opt" title="Dark Room" onclick="changeBackdrop('dark')"></div>
+          <div class="bg-circle bg-greenscreen-opt active" title="Green Screen Chroma" onclick="changeBackdrop('greenscreen')"></div>
+          <div class="bg-circle bg-stream-mock-opt" title="Simulated Game Stream" onclick="changeBackdrop('mockstream')"></div>
+        </div>
+      </div>
+
+      <!-- Screen Container -->
+      <div class="screen-container" id="screenContainer">
+        <div class="virtual-screen bg-greenscreen" id="virtualMonitor">
+         
+
+          <!-- Clickable Edge Hotspots on Monitor -->
+          <div class="edge-click-zone edge-zone-top" onclick="selectEdge('top')" title="Click to dock to TOP edge">
+            <span class="edge-zone-label">CLICK FOR TOP EDGE</span>
+          </div>
+          <div class="edge-click-zone edge-zone-bottom" onclick="selectEdge('bottom')" title="Click to dock to BOTTOM edge">
+            <span class="edge-zone-label">CLICK FOR BOTTOM EDGE</span>
+          </div>
+          <div class="edge-click-zone edge-zone-left" onclick="selectEdge('left')" title="Click to dock to LEFT edge">
+            <span class="edge-zone-label">LEFT</span>
+          </div>
+          <div class="edge-click-zone edge-zone-right" onclick="selectEdge('right')" title="Click to dock to RIGHT edge">
+            <span class="edge-zone-label">RIGHT</span>
+          </div>
+
+          <!-- Overlay Viewport where the edge widget lives -->
+          <div class="overlay-viewport" id="overlayViewport">
+            <!-- Dynamic Edge Dock HUD Container -->
+            <div class="edge-hud-wrapper form-notch edge-top" id="edgeHudWrapper">
+              <div class="edge-widget" id="edgeWidget">
+                <div class="edge-hud-content" id="edgeHudContent">
+                  <!-- Tag Header -->
+                  <div class="edge-tag" id="edgeTagLabel">Starting in:</div>
+
+                  <!-- Main Time Digits -->
+                  <div class="edge-digits" id="edgeDigits">00:05:00</div>
+
+                  <!-- Subline info (Date / Lap / Finish message) -->
+                  <div class="edge-subline" id="edgeSubline">Stay tuned!</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Exit OBS Mode floating button -->
+  <button class="btn btn-primary exit-obs-btn" onclick="exitObsMode()">
+    <span>🚪</span> Exit Overlay Mode (Press ESC)
+  </button>
+
+  <!-- Setup Guide Modal -->
+  <div class="setup-modal-overlay" id="setupModal">
+    <div class="setup-modal-card">
+      <div style="padding: 16px 20px; border-bottom: 1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+        <h2 style="margin:0; font-size:1.1rem; color:var(--text-muted); display:flex; align-items:center; gap:8px;">
+          <span>📐</span> Simple OBS Setup
+        </h2>
+        <button onclick="toggleSetupModal()" style="background:none; border:none; color:var(--text); font-size:1.4rem; cursor:pointer;">✕</button>
+      </div>
+      <div style="padding: 18px 22px; overflow-y:auto; max-height: 68vh;">
+        <ol class="setup-steps-list">
+          <li>Adjust the <b>Edge Dock</b> (Top, Bottom, Left, or Right) and slide the <b>Placement Slider</b> to position it along the edge.</li>
+          <li>Click <code>📥 Download .HTML</code> in the top bar to save this standalone overlay to your computer.</li>
+          <li>In OBS Studio, add a new source: click <code>+</code> &rarr; <code>Browser</code>.</li>
+          <li>Check the <code>"Local file"</code> checkbox, click <b>Browse</b>, and pick your saved HTML file.</li>
+          <li>Set the width &amp; height to match your canvas (e.g., <b>1920 x 1080</b>) and check <code>Shutdown source when not visible</code>.</li>
+          <li>Right-click the Browser source in OBS &rarr; <b>Interact</b>, click <b>Enter OBS Overlay Mode</b>.</li>
+          <li>If you use the Green Screen backdrop, add a <b>Chroma Key</b> filter in OBS to make the background 100% transparent.</li>
+		  <li>You can download separate HTML files for each feature so you don't get confused.</li>
+        </ol>
+      </div>
+      <div style="padding: 12px 20px; border-top: 1px solid var(--border); display:flex; justify-content:flex-end;">
+        <button class="btn btn-secondary" onclick="toggleSetupModal()">Close Guide</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Global Application State
+    const state = {
+      activeTab: 'timer', // 'timer', 'clock', 'stopwatch'
+      activeEdge: 'top',  // 'top', 'bottom', 'left', 'right'
+      placementPercent: 50, // 0 to 100
+      edgeInset: 0, // 0px to 60px
+      formFactor: 'notch', // 'notch', 'pill', 'banner', 'minimal'
+      verticalStack: false,
+
+      // Timer Mode state
+      timerDuration: 300, // 5 min in seconds
+      timerRemaining: 300,
+      timerRunning: false,
+      timerInterval: null,
+      timerLabel: 'Starting in:',
+      timerFinishMsg: 'STREAM IS LIVE!',
+
+      // Clock Mode state
+      clockTimezone: 'local',
+      clock12h: true,
+      clockSeconds: true,
+      clockShowDate: true,
+      clockDateFormat: 'short',
+      clockLabel: 'Local Time',
+      clockInterval: null,
+
+      // Stopwatch Mode state
+      stopwatchElapsed: 0,
+      stopwatchRunning: false,
+      stopwatchLastTime: 0,
+      stopwatchInterval: null,
+      stopwatchLabel: 'Stopwatch',
+
+      // Styles
+      style: {
+        color: '#38bdf8',
+        font: "'Quicksand', sans-serif",
+        scale: 1.0,
+        glow: 14,
+        bgOpacity: 82,
+        bgColor: '#0c1018',
+        borderWidth: 2,
+        borderRadius: 12,
+        shadowY: 8,
+        shadowBlur: 24,
+        shadowOpacity: 50,
+        fontSize: 2.0,
+        dividers: 'solid'
+      },
+      lastRenderedDigits: ''
+    };
+
+    // ==========================================
+    // TAB NAVIGATION
+    // ==========================================
+    function switchTab(tabId) {
+      if (tabId === 'edge' || tabId === 'style') {
+        // Just show configuration panels without stopping active tickers
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        document.getElementById(`tab-${tabId}-btn`).classList.add('active');
+
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        document.getElementById(`${tabId}-tab`).classList.add('active');
+        return;
+      }
+
+      state.activeTab = tabId;
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        if (btn.id === `tab-${tabId}-btn`) btn.classList.add('active');
+        else btn.classList.remove('active');
+      });
+
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      document.getElementById(`${tabId}-tab`).classList.add('active');
+
+      stopAllTickers();
+
+      if (tabId === 'timer') {
+        resetTimer();
+      } else if (tabId === 'clock') {
+        startClock();
+      } else if (tabId === 'stopwatch') {
+        resetStopwatch();
+      }
+      updateHUDDisplay();
+    }
+
+    function stopAllTickers() {
+      if (state.timerInterval) clearInterval(state.timerInterval);
+      if (state.clockInterval) clearInterval(state.clockInterval);
+      if (state.stopwatchInterval) clearInterval(state.stopwatchInterval);
+      state.timerInterval = null;
+      state.clockInterval = null;
+      state.stopwatchInterval = null;
+      state.timerRunning = false;
+      state.stopwatchRunning = false;
+
+      const tBtn = document.getElementById('timer-play-btn');
+      if (tBtn) {
+        tBtn.innerHTML = '<span>▶️</span> Start';
+        tBtn.className = 'btn btn-success';
+      }
+      const sBtn = document.getElementById('stopwatch-play-btn');
+      if (sBtn) {
+        sBtn.innerHTML = '<span>▶️</span> Start';
+        sBtn.className = 'btn btn-success';
+      }
+    }
+
+    // ==========================================
+    // EDGE DOCKING & PLACEMENT SLIDER LOGIC
+    // ==========================================
+    function selectEdge(edge) {
+      state.activeEdge = edge;
+      
+      // Update sidebar buttons
+      document.querySelectorAll('.edge-btn').forEach(btn => btn.classList.remove('active'));
+      const activeBtn = document.getElementById(`edgeBtn-${edge}`);
+      if (activeBtn) activeBtn.classList.add('active');
+
+      // Update monitor toolbar badge
+      document.getElementById('currentEdgeBadge').textContent = `Docked: ${edge.toUpperCase()}`;
+
+      // Update Placement Slider labels and snapping presets
+      const labelEl = document.getElementById('sliderPlacementLabel');
+      const startBtn = document.getElementById('snapStartBtn');
+      const centerBtn = document.getElementById('snapCenterBtn');
+      const endBtn = document.getElementById('snapEndBtn');
+      const vertRow = document.getElementById('verticalStackToggleRow');
+
+      if (edge === 'top' || edge === 'bottom') {
+        labelEl.textContent = 'Placement Along Edge (Horizontal: Left to Right)';
+        startBtn.textContent = 'Left (0%)';
+        centerBtn.textContent = 'Center (50%)';
+        endBtn.textContent = 'Right (100%)';
+        vertRow.style.display = 'none';
+      } else {
+        labelEl.textContent = 'Placement Along Edge (Vertical: Top to Bottom)';
+        startBtn.textContent = 'Top (0%)';
+        centerBtn.textContent = 'Center (50%)';
+        endBtn.textContent = 'Bottom (100%)';
+        vertRow.style.display = 'flex';
+      }
+
+      applyEdgePositioning();
+    }
+
+    function onPlacementSliderChange(val) {
+      state.placementPercent = parseInt(val, 10);
+      updatePlacementDisplay();
+      applyEdgePositioning();
+    }
+
+    function snapPlacement(val) {
+      document.getElementById('edgePositionSlider').value = val;
+      onPlacementSliderChange(val);
+    }
+
+    function updatePlacementDisplay() {
+      const val = state.placementPercent;
+      const isH = state.activeEdge === 'top' || state.activeEdge === 'bottom';
+      let tag = '';
+      if (val === 50) tag = ' (Center)';
+      else if (val === 0) tag = isH ? ' (Left)' : ' (Top)';
+      else if (val === 100) tag = isH ? ' (Right)' : ' (Bottom)';
+      
+      document.getElementById('edgePositionVal').textContent = `${val}%${tag}`;
+    }
+
+    function onEdgeInsetChange(val) {
+      state.edgeInset = parseInt(val, 10);
+      document.getElementById('edgeInsetVal').textContent = `${val}px${val == 0 ? ' (Flush)' : ''}`;
+      applyEdgePositioning();
+    }
+
+    function selectFormFactor(form) {
+      state.formFactor = form;
+      document.querySelectorAll('.style-type-card').forEach(c => c.classList.remove('active'));
+      const card = document.getElementById(`formCard-${form}`);
+      if (card) card.classList.add('active');
+      applyEdgePositioning();
+    }
+
+    function toggleVerticalStack(checked) {
+      state.verticalStack = checked;
+      applyEdgePositioning();
+    }
+
+    function applyEdgePositioning() {
+      const wrapper = document.getElementById('edgeHudWrapper');
+      const innerContent = document.getElementById('edgeHudContent');
+      if (!wrapper || !innerContent) return;
+
+      const edge = state.activeEdge;
+      const pct = state.placementPercent;
+      const inset = state.edgeInset;
+      const form = state.formFactor;
+
+      // Reset classes
+      wrapper.className = `edge-hud-wrapper form-${form} edge-${edge}`;
+      if (state.verticalStack && (edge === 'left' || edge === 'right')) {
+        wrapper.classList.add('vertical-stack');
+      }
+
+      // Clear positioning styles
+      wrapper.style.top = '';
+      wrapper.style.bottom = '';
+      wrapper.style.left = '';
+      wrapper.style.right = '';
+      wrapper.style.transform = '';
+      wrapper.style.transformOrigin = '';
+      innerContent.style.transform = '';
+
+      if (edge === 'top') {
+        wrapper.style.transformOrigin = 'top center';
+      } else if (edge === 'bottom') {
+        wrapper.style.transformOrigin = 'bottom center';
+      } else if (edge === 'left') {
+        wrapper.style.transformOrigin = 'left center';
+      } else if (edge === 'right') {
+        wrapper.style.transformOrigin = 'right center';
+      }
+
+      if (form === 'banner') {
+        // Full Edge Banner: spans entire width/height
+        // Scale only the inner content so backplate stays 100% edge-to-edge
+        innerContent.style.transform = `scale(${state.style.scale})`;
+        innerContent.style.transformOrigin = 'center center';
+
+        if (edge === 'top') {
+          wrapper.style.top = `${inset}px`;
+          wrapper.style.setProperty('--banner-justify', pct <= 25 ? 'flex-start' : (pct >= 75 ? 'flex-end' : 'center'));
+        } else if (edge === 'bottom') {
+          wrapper.style.bottom = `${inset}px`;
+          wrapper.style.setProperty('--banner-justify', pct <= 25 ? 'flex-start' : (pct >= 75 ? 'flex-end' : 'center'));
+        } else if (edge === 'left') {
+          wrapper.style.left = `${inset}px`;
+          wrapper.style.setProperty('--banner-justify', pct <= 25 ? 'flex-start' : (pct >= 75 ? 'flex-end' : 'center'));
+        } else if (edge === 'right') {
+          wrapper.style.right = `${inset}px`;
+          wrapper.style.setProperty('--banner-justify', pct <= 25 ? 'flex-start' : (pct >= 75 ? 'flex-end' : 'center'));
+        }
+        return;
+      }
+
+      // Compact forms: notch, pill, minimal
+      // Scale the entire wrapper so borders/backplate scale down and fit flush
+      if (edge === 'top') {
+        wrapper.style.top = `${inset}px`;
+        wrapper.style.left = `${pct}%`;
+        wrapper.style.transform = `translateX(-${pct}%) scale(${state.style.scale})`;
+      } else if (edge === 'bottom') {
+        wrapper.style.bottom = `${inset}px`;
+        wrapper.style.left = `${pct}%`;
+        wrapper.style.transform = `translateX(-${pct}%) scale(${state.style.scale})`;
+      } else if (edge === 'left') {
+        wrapper.style.left = `${inset}px`;
+        wrapper.style.top = `${pct}%`;
+        wrapper.style.transform = `translateY(-${pct}%) scale(${state.style.scale})`;
+      } else if (edge === 'right') {
+        wrapper.style.right = `${inset}px`;
+        wrapper.style.top = `${pct}%`;
+        wrapper.style.transform = `translateY(-${pct}%) scale(${state.style.scale})`;
+      }
+    }
+
+    // ==========================================
+    // INTERACTIVE DRAGGING ON SCREEN PREVIEW
+    // ==========================================
+    let isDragging = false;
+
+    const hudWrapperEl = document.getElementById('edgeHudWrapper');
+    const virtualMonitorEl = document.getElementById('virtualMonitor');
+
+    hudWrapperEl.addEventListener('mousedown', (e) => {
+      isDragging = true;
+      e.preventDefault();
+    });
+
+    window.addEventListener('mouseup', () => {
+      isDragging = false;
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!isDragging) return;
+      const rect = virtualMonitorEl.getBoundingClientRect();
+      const edge = state.activeEdge;
+
+      if (edge === 'top' || edge === 'bottom') {
+        let x = e.clientX - rect.left;
+        let p = Math.round((x / rect.width) * 100);
+        p = Math.max(0, Math.min(100, p));
+        snapPlacement(p);
+      } else {
+        let y = e.clientY - rect.top;
+        let p = Math.round((y / rect.height) * 100);
+        p = Math.max(0, Math.min(100, p));
+        snapPlacement(p);
+      }
+    });
+
+    // Touch support for screen edge dragging
+    hudWrapperEl.addEventListener('touchstart', (e) => {
+      isDragging = true;
+    }, { passive: true });
+
+    window.addEventListener('touchend', () => {
+      isDragging = false;
+    });
+
+    window.addEventListener('touchmove', (e) => {
+      if (!isDragging || !e.touches || e.touches.length === 0) return;
+      const touch = e.touches[0];
+      const rect = virtualMonitorEl.getBoundingClientRect();
+      const edge = state.activeEdge;
+
+      if (edge === 'top' || edge === 'bottom') {
+        let x = touch.clientX - rect.left;
+        let p = Math.round((x / rect.width) * 100);
+        p = Math.max(0, Math.min(100, p));
+        snapPlacement(p);
+      } else {
+        let y = touch.clientY - rect.top;
+        let p = Math.round((y / rect.height) * 100);
+        p = Math.max(0, Math.min(100, p));
+        snapPlacement(p);
+      }
+    }, { passive: true });
+
+    // ==========================================
+    // DIGIT RENDERING & SMOOTH ANIMATION
+    // ==========================================
+    function setDigitsHTML(newString) {
+      const digitsEl = document.getElementById('edgeDigits');
+      if (!digitsEl) return;
+
+      const anim = document.getElementById('animSelect') ? document.getElementById('animSelect').value : 'fade';
+      
+      if (anim === 'none' || !state.lastRenderedDigits || state.lastRenderedDigits.length !== newString.length) {
+        digitsEl.textContent = newString;
+        state.lastRenderedDigits = newString;
+        return;
+      }
+
+      let html = '';
+      for (let i = 0; i < newString.length; i++) {
+        const char = newString[i];
+        const oldChar = state.lastRenderedDigits[i];
+        
+        if (char === ':' || char === '.' || char === ' ') {
+          html += `<span class="digit-sep">${char}</span>`;
+        } else if (char === oldChar) {
+          html += `<span class="digit-char">${char}</span>`;
+        } else {
+          html += `<span class="digit-char changed anim-${anim}">${char}</span>`;
+        }
+      }
+
+      digitsEl.innerHTML = html;
+      state.lastRenderedDigits = newString;
+    }
+
+    function formatTime(secs) {
+      const h = Math.floor(secs / 3600);
+      const m = Math.floor((secs % 3600) / 60);
+      const s = secs % 60;
+      return [
+        h.toString().padStart(2, '0'),
+        m.toString().padStart(2, '0'),
+        s.toString().padStart(2, '0')
+      ].join(':');
+    }
+
+    // ==========================================
+    // COUNTDOWN TIMER MECHANICS
+    // ==========================================
+    function resetTimerFromInputs() {
+      const h = parseInt(document.getElementById('timer-h').value) || 0;
+      const m = parseInt(document.getElementById('timer-m').value) || 0;
+      const s = parseInt(document.getElementById('timer-s').value) || 0;
+      state.timerDuration = (h * 3600) + (m * 60) + s;
+      resetTimer();
+    }
+
+    function resetTimer() {
+      if (state.timerInterval) clearInterval(state.timerInterval);
+      state.timerInterval = null;
+      state.timerRunning = false;
+      state.timerRemaining = state.timerDuration;
+
+      const btn = document.getElementById('timer-play-btn');
+      if (btn) {
+        btn.innerHTML = '<span>▶️</span> Start';
+        btn.className = 'btn btn-success';
+      }
+
+      updateTimerDisplay();
+      updateHUDDisplay();
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('timer-play-btn');
+      if (state.timerRunning) {
+        // Pause
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+        state.timerRunning = false;
+        btn.innerHTML = '<span>▶️</span> Resume';
+        btn.className = 'btn btn-success';
+      } else {
+        // Start
+        if (state.timerRemaining <= 0) {
+          state.timerRemaining = state.timerDuration;
+        }
+        state.timerRunning = true;
+        btn.innerHTML = '<span>⏸️</span> Pause';
+        btn.className = 'btn btn-warning';
+        state.timerInterval = setInterval(tickTimer, 1000);
+      }
+    }
+
+    function tickTimer() {
+      if (state.timerRemaining > 0) {
+        state.timerRemaining--;
+        updateTimerDisplay();
+      } else {
+        finishTimer();
+      }
+    }
+
+    function finishTimer() {
+      clearInterval(state.timerInterval);
+      state.timerInterval = null;
+      state.timerRunning = false;
+
+      const btn = document.getElementById('timer-play-btn');
+      if (btn) {
+        btn.innerHTML = '<span>▶️</span> Start';
+        btn.className = 'btn btn-success';
+      }
+
+      setDigitsHTML(state.timerFinishMsg);
+      document.getElementById('edgeSubline').textContent = 'Completed!';
+    }
+
+    function updateTimerDisplay() {
+      setDigitsHTML(formatTime(state.timerRemaining));
+    }
+
+    function adjustTimerDuration(amount) {
+      if (state.timerRunning) {
+        state.timerRemaining = Math.max(0, state.timerRemaining + amount);
+        updateTimerDisplay();
+      } else {
+        state.timerDuration = Math.max(0, state.timerDuration + amount);
+        resetTimer();
+      }
+    }
+
+    function updateTimerLabel(val) {
+      state.timerLabel = val;
+      if (state.activeTab === 'timer') updateHUDDisplay();
+    }
+
+    function updateFinishMsg(val) {
+      state.timerFinishMsg = val;
+    }
+
+    // ==========================================
+    // CLOCK MECHANICS
+    // ==========================================
+    function startClock() {
+      if (state.clockInterval) clearInterval(state.clockInterval);
+      updateClockDisplay();
+      state.clockInterval = setInterval(updateClockDisplay, 250);
+    }
+
+    function updateClockSettings() {
+      state.clockTimezone = document.getElementById('clockTimezone').value;
+      state.clock12h = document.getElementById('clock12h').checked;
+      state.clockSeconds = document.getElementById('clockSeconds').checked;
+      state.clockShowDate = document.getElementById('clockDateToggle').checked;
+      state.clockDateFormat = document.getElementById('clockDateFormat').value;
+      
+      const dfRow = document.getElementById('dateFormatRow');
+      if (dfRow) dfRow.style.display = state.clockShowDate ? 'block' : 'none';
+
+      if (state.activeTab === 'clock') updateClockDisplay();
+    }
+
+    function updateClockDisplay() {
+      if (state.activeTab !== 'clock') return;
+
+      const dateObj = new Date();
+      let options = {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: state.clock12h
+      };
+
+      if (state.clockTimezone !== 'local') {
+        options.timeZone = state.clockTimezone;
+      }
+
+      try {
+        const formatter = new Intl.DateTimeFormat('en-US', options);
+        let timeStr = formatter.format(dateObj);
+        
+        if (!state.clockSeconds) {
+          timeStr = timeStr.replace(/:(\d{2}) (?=[AP]M)/i, '').replace(/:(\d{2})$/, '');
+        }
+        timeStr = timeStr.replace(/\s(?=[AP]M)/i, '');
+        setDigitsHTML(timeStr);
+      } catch (e) {
+        setDigitsHTML(dateObj.toLocaleTimeString());
+      }
+
+      // Date Subline
+      if (state.clockShowDate) {
+        let dateOptions = {};
+        if (state.clockTimezone !== 'local') dateOptions.timeZone = state.clockTimezone;
+        let dateStr = '';
+        const fmt = state.clockDateFormat;
+
+        try {
+          if (fmt === 'short') {
+            dateOptions = { ...dateOptions, month: 'short', day: 'numeric', year: 'numeric' };
+            dateStr = new Intl.DateTimeFormat('en-US', dateOptions).format(dateObj);
+          } else if (fmt === 'weekday') {
+            dateOptions = { ...dateOptions, weekday: 'short', month: 'short', day: 'numeric' };
+            dateStr = new Intl.DateTimeFormat('en-US', dateOptions).format(dateObj);
+          } else if (fmt === 'dayMonth') {
+            dateOptions = { ...dateOptions, day: 'numeric', month: 'short', year: 'numeric' };
+            dateStr = new Intl.DateTimeFormat('en-GB', dateOptions).format(dateObj);
+          } else if (fmt === 'iso') {
+            const yr = dateObj.getFullYear();
+            const mo = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const dy = String(dateObj.getDate()).padStart(2, '0');
+            dateStr = `${yr}-${mo}-${dy}`;
+          } else if (fmt === 'slashed') {
+            dateOptions = { ...dateOptions, month: '2-digit', day: '2-digit', year: 'numeric' };
+            dateStr = new Intl.DateTimeFormat('en-US', dateOptions).format(dateObj);
+          }
+          document.getElementById('edgeSubline').textContent = dateStr;
+        } catch (err) {
+          document.getElementById('edgeSubline').textContent = dateObj.toLocaleDateString();
+        }
+      } else {
+        document.getElementById('edgeSubline').textContent = '';
+      }
+    }
+
+    function updateClockLabel(val) {
+      state.clockLabel = val;
+      if (state.activeTab === 'clock') updateHUDDisplay();
+    }
+
+    // ==========================================
+    // STOPWATCH MECHANICS
+    // ==========================================
+    function resetStopwatch() {
+      if (state.stopwatchInterval) clearInterval(state.stopwatchInterval);
+      state.stopwatchInterval = null;
+      state.stopwatchRunning = false;
+      state.stopwatchElapsed = 0;
+
+      const btn = document.getElementById('stopwatch-play-btn');
+      if (btn) {
+        btn.innerHTML = '<span>▶️</span> Start';
+        btn.className = 'btn btn-success';
+      }
+
+      updateStopwatchDisplay();
+      updateHUDDisplay();
+    }
+
+    function toggleStopwatch() {
+      const btn = document.getElementById('stopwatch-play-btn');
+      if (state.stopwatchRunning) {
+        // Pause
+        clearInterval(state.stopwatchInterval);
+        state.stopwatchInterval = null;
+        state.stopwatchRunning = false;
+        btn.innerHTML = '<span>▶️</span> Resume';
+        btn.className = 'btn btn-success';
+      } else {
+        // Start
+        state.stopwatchLastTime = performance.now();
+        state.stopwatchRunning = true;
+        btn.innerHTML = '<span>⏸️</span> Pause';
+        btn.className = 'btn btn-warning';
+        state.stopwatchInterval = setInterval(tickStopwatch, 45);
+      }
+    }
+
+    function tickStopwatch() {
+      const now = performance.now();
+      const dt = now - state.stopwatchLastTime;
+      state.stopwatchElapsed += dt;
+      state.stopwatchLastTime = now;
+      updateStopwatchDisplay();
+    }
+
+    function updateStopwatchDisplay() {
+      const totalSecs = Math.floor(state.stopwatchElapsed / 1000);
+      const ms = Math.floor((state.stopwatchElapsed % 1000) / 10);
+      const h = Math.floor(totalSecs / 3600);
+      const m = Math.floor((totalSecs % 3600) / 60);
+      const s = totalSecs % 60;
+
+      const digitStr = [
+        h.toString().padStart(2, '0'),
+        m.toString().padStart(2, '0'),
+        s.toString().padStart(2, '0')
+      ].join(':') + '.' + ms.toString().padStart(2, '0');
+
+      setDigitsHTML(digitStr);
+    }
+
+    function updateStopwatchLabel(val) {
+      state.stopwatchLabel = val;
+      if (state.activeTab === 'stopwatch') updateHUDDisplay();
+    }
+
+    // ==========================================
+    // HUD DISPLAY HEADER / FOOTER UPDATE
+    // ==========================================
+    function updateHUDDisplay() {
+      const tagEl = document.getElementById('edgeTagLabel');
+      const sublineEl = document.getElementById('edgeSubline');
+
+      if (state.activeTab === 'timer') {
+        tagEl.textContent = state.timerLabel;
+        if (state.timerRemaining > 0) {
+          sublineEl.textContent = 'Stay tuned!';
+        }
+      } else if (state.activeTab === 'clock') {
+        tagEl.textContent = state.clockLabel;
+        updateClockDisplay();
+      } else if (state.activeTab === 'stopwatch') {
+        tagEl.textContent = state.stopwatchLabel;
+        sublineEl.textContent = '';
+      }
+    }
+
+    // ==========================================
+    // STYLING ENGINE
+    // ==========================================
+    function hexToRgb(hex) {
+      if (!hex) return { r: 12, g: 16, b: 24 };
+      hex = hex.replace(/^#/, '');
+      if (hex.length === 3) {
+        hex = hex.split('').map(char => char + char).join('');
+      }
+      const num = parseInt(hex, 16);
+      if (isNaN(num)) return { r: 12, g: 16, b: 24 };
+      return {
+        r: (num >> 16) & 255,
+        g: (num >> 8) & 255,
+        b: num & 255
+      };
+    }
+
+    function setColor(hex, targetEl = null) {
+      state.style.color = hex;
+      document.getElementById('customColorInput').value = hex;
+      document.getElementById('colorHexText').textContent = hex;
+
+      if (targetEl) {
+        document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
+        targetEl.classList.add('active');
+      }
+
+      applyStyleProperties();
+    }
+
+    function updateStyleProperty(prop, value) {
+      if (prop === 'scale') {
+        state.style.scale = parseFloat(value);
+        document.getElementById('scaleVal').textContent = `${value}x`;
+        applyEdgePositioning();
+      } else if (prop === 'glow') {
+        state.style.glow = parseInt(value, 10);
+        document.getElementById('glowVal').textContent = `${value}px`;
+      } else if (prop === 'bgOpacity') {
+        state.style.bgOpacity = parseInt(value, 10);
+        document.getElementById('bgOpacityVal').textContent = `${value}%`;
+      } else if (prop === 'bgColor') {
+        state.style.bgColor = value;
+        document.getElementById('bgColorHexText').textContent = value;
+      } else if (prop === 'font') {
+        state.style.font = value;
+      } else if (prop === 'shadowY') {
+        state.style.shadowY = parseInt(value, 10);
+        document.getElementById('shadowYVal').textContent = `${value}px`;
+      } else if (prop === 'shadowBlur') {
+        state.style.shadowBlur = parseInt(value, 10);
+        document.getElementById('shadowBlurVal').textContent = `${value}px`;
+      } else if (prop === 'shadowOpacity') {
+        state.style.shadowOpacity = parseInt(value, 10);
+        document.getElementById('shadowOpacityVal').textContent = `${value}%`;
+      } else if (prop === 'fontSize') {
+        state.style.fontSize = parseFloat(value);
+        document.getElementById('fontSizeVal').textContent = `${value}rem`;
+      } else if (prop === 'dividers') {
+        state.style.dividers = value;
+      }
+      applyStyleProperties();
+    }
+
+    function applyStyleProperties() {
+      const r = document.documentElement;
+      r.style.setProperty('--edge-color', state.style.color);
+      r.style.setProperty('--edge-border-color', state.style.color);
+      r.style.setProperty('--edge-font', state.style.font);
+      r.style.setProperty('--edge-glow', `${state.style.glow}px`);
+      r.style.setProperty('--edge-shadow-y', `${state.style.shadowY}px`);
+      r.style.setProperty('--edge-shadow-blur', `${state.style.shadowBlur}px`);
+      r.style.setProperty('--edge-shadow-opacity', state.style.shadowOpacity / 100);
+      r.style.setProperty('--edge-digits-size', `${state.style.fontSize}rem`);
+
+      const rgb = hexToRgb(state.style.bgColor);
+      r.style.setProperty('--edge-bg', `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${state.style.bgOpacity / 100})`);
+
+      // Update divider classes on the widget
+      const widget = document.getElementById('edgeWidget');
+      if (widget) {
+        widget.classList.remove('dividers-solid', 'dividers-dashed', 'dividers-dotted');
+        if (state.style.dividers !== 'none') {
+          widget.classList.add(`dividers-${state.style.dividers}`);
+        }
+      }
+    }
+
+    function applyPresetTheme(preset) {
+      if (preset === 'cyber') {
+        setColor('#38bdf8');
+        document.getElementById('fontSelect').value = "'Orbitron', monospace";
+        updateStyleProperty('font', "'Orbitron', monospace");
+        updateStyleProperty('glow', 18);
+        document.getElementById('glowSlider').value = 18;
+        updateStyleProperty('bgOpacity', 85);
+        document.getElementById('bgOpacitySlider').value = 85;
+        updateStyleProperty('bgColor', '#0c1018');
+        document.getElementById('bgColorInput').value = '#0c1018';
+        updateStyleProperty('shadowY', 8);
+        document.getElementById('shadowYSlider').value = 8;
+        updateStyleProperty('shadowBlur', 24);
+        document.getElementById('shadowBlurSlider').value = 24;
+        updateStyleProperty('shadowOpacity', 50);
+        document.getElementById('shadowOpacitySlider').value = 50;
+        updateStyleProperty('fontSize', 2.2);
+        document.getElementById('fontSizeSlider').value = 2.2;
+        updateStyleProperty('dividers', 'solid');
+        document.getElementById('dividerSelect').value = 'solid';
+      } else if (preset === 'warm-pink') {
+        setColor('#f43f5e');
+        document.getElementById('fontSelect').value = "'Quicksand', sans-serif";
+        updateStyleProperty('font', "'Quicksand', sans-serif");
+        updateStyleProperty('glow', 14);
+        document.getElementById('glowSlider').value = 14;
+        updateStyleProperty('bgOpacity', 75);
+        document.getElementById('bgOpacitySlider').value = 75;
+        updateStyleProperty('bgColor', '#1c0d12');
+        document.getElementById('bgColorInput').value = '#1c0d12';
+        updateStyleProperty('shadowY', 6);
+        document.getElementById('shadowYSlider').value = 6;
+        updateStyleProperty('shadowBlur', 18);
+        document.getElementById('shadowBlurSlider').value = 18;
+        updateStyleProperty('shadowOpacity', 40);
+        document.getElementById('shadowOpacitySlider').value = 40;
+        updateStyleProperty('fontSize', 2.0);
+        document.getElementById('fontSizeSlider').value = 2.0;
+        updateStyleProperty('dividers', 'solid');
+        document.getElementById('dividerSelect').value = 'solid';
+      } else if (preset === 'neon-purple') {
+        setColor('#a855f7');
+        document.getElementById('fontSelect').value = "'Space Grotesk', sans-serif";
+        updateStyleProperty('font', "'Space Grotesk', sans-serif");
+        updateStyleProperty('glow', 20);
+        document.getElementById('glowSlider').value = 20;
+        updateStyleProperty('bgOpacity', 90);
+        document.getElementById('bgOpacitySlider').value = 90;
+        updateStyleProperty('bgColor', '#12091c');
+        document.getElementById('bgColorInput').value = '#12091c';
+        updateStyleProperty('shadowY', 10);
+        document.getElementById('shadowYSlider').value = 10;
+        updateStyleProperty('shadowBlur', 30);
+        document.getElementById('shadowBlurSlider').value = 30;
+        updateStyleProperty('shadowOpacity', 60);
+        document.getElementById('shadowOpacitySlider').value = 60;
+        updateStyleProperty('fontSize', 2.4);
+        document.getElementById('fontSizeSlider').value = 2.4;
+        updateStyleProperty('dividers', 'solid');
+        document.getElementById('dividerSelect').value = 'solid';
+      } else if (preset === 'emerald') {
+        setColor('#10b981');
+        document.getElementById('fontSelect').value = "'Fredoka', sans-serif";
+        updateStyleProperty('font', "'Fredoka', sans-serif");
+        updateStyleProperty('glow', 12);
+        document.getElementById('glowSlider').value = 12;
+        updateStyleProperty('bgOpacity', 80);
+        document.getElementById('bgOpacitySlider').value = 80;
+        updateStyleProperty('bgColor', '#071a13');
+        document.getElementById('bgColorInput').value = '#071a13';
+        updateStyleProperty('shadowY', 5);
+        document.getElementById('shadowYSlider').value = 5;
+        updateStyleProperty('shadowBlur', 15);
+        document.getElementById('shadowBlurSlider').value = 15;
+        updateStyleProperty('shadowOpacity', 35);
+        document.getElementById('shadowOpacitySlider').value = 35;
+        updateStyleProperty('fontSize', 2.0);
+        document.getElementById('fontSizeSlider').value = 2.0;
+        updateStyleProperty('dividers', 'solid');
+        document.getElementById('dividerSelect').value = 'solid';
+      } else if (preset === 'sunset') {
+        setColor('#f59e0b');
+        document.getElementById('fontSelect').value = "'Nunito', sans-serif";
+        updateStyleProperty('font', "'Nunito', sans-serif");
+        updateStyleProperty('glow', 14);
+        document.getElementById('glowSlider').value = 14;
+        updateStyleProperty('bgOpacity', 80);
+        document.getElementById('bgOpacitySlider').value = 80;
+        updateStyleProperty('bgColor', '#1a1307');
+        document.getElementById('bgColorInput').value = '#1a1307';
+        updateStyleProperty('shadowY', 7);
+        document.getElementById('shadowYSlider').value = 7;
+        updateStyleProperty('shadowBlur', 20);
+        document.getElementById('shadowBlurSlider').value = 20;
+        updateStyleProperty('shadowOpacity', 45);
+        document.getElementById('shadowOpacitySlider').value = 45;
+        updateStyleProperty('fontSize', 2.0);
+        document.getElementById('fontSizeSlider').value = 2.0;
+        updateStyleProperty('dividers', 'solid');
+        document.getElementById('dividerSelect').value = 'solid';
+      } else if (preset === 'pure-white') {
+        setColor('#ffffff');
+        document.getElementById('fontSelect').value = "'Inter', sans-serif";
+        updateStyleProperty('font', "'Inter', sans-serif");
+        updateStyleProperty('glow', 8);
+        document.getElementById('glowSlider').value = 8;
+        updateStyleProperty('bgOpacity', 65);
+        document.getElementById('bgOpacitySlider').value = 65;
+        updateStyleProperty('bgColor', '#2b2d31');
+        document.getElementById('bgColorInput').value = '#2b2d31';
+        updateStyleProperty('shadowY', 4);
+        document.getElementById('shadowYSlider').value = 4;
+        updateStyleProperty('shadowBlur', 10);
+        document.getElementById('shadowBlurSlider').value = 10;
+        updateStyleProperty('shadowOpacity', 25);
+        document.getElementById('shadowOpacitySlider').value = 25;
+        updateStyleProperty('fontSize', 1.8);
+        document.getElementById('fontSizeSlider').value = 1.8;
+        updateStyleProperty('dividers', 'solid');
+        document.getElementById('dividerSelect').value = 'solid';
+      }
+    }
+
+    // ==========================================
+    // BACKDROP SWITCHER
+    // ==========================================
+    function changeBackdrop(mode) {
+      const monitor = document.getElementById('virtualMonitor');
+      monitor.className = 'virtual-screen';
+      document.querySelectorAll('.bg-circle').forEach(c => c.classList.remove('active'));
+
+      if (mode === 'dark') {
+        monitor.classList.add('bg-dark');
+        document.querySelector('.bg-dark-opt').classList.add('active');
+      } else if (mode === 'greenscreen') {
+        monitor.classList.add('bg-greenscreen');
+        document.querySelector('.bg-greenscreen-opt').classList.add('active');
+      } else if (mode === 'mockstream') {
+        monitor.classList.add('bg-mockstream');
+        document.querySelector('.bg-stream-mock-opt').classList.add('active');
+      }
+    }
+
+    // ==========================================
+    // OBS OVERLAY FULLSCREEN MODE
+    // ==========================================
+    function enterObsMode() {
+      document.body.classList.add('obs-mode');
+
+      const toast = document.createElement('div');
+      toast.className = 'obs-indicator-toast';
+      toast.id = 'obsToast';
+      toast.innerHTML = `
+        <span>💡</span>
+        <span>Edge Overlay Active. Press <strong>ESC</strong> or hover the bottom to return to editor.</span>
+      `;
+      document.body.appendChild(toast);
+
+      setTimeout(() => {
+        if (toast) toast.remove();
+      }, 5000);
+    }
+
+    function exitObsMode() {
+      document.body.classList.remove('obs-mode');
+      const toast = document.getElementById('obsToast');
+      if (toast) toast.remove();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') exitObsMode();
+    });
+
+    // ==========================================
+    // SETUP MODAL
+    // ==========================================
+    function toggleSetupModal() {
+      const m = document.getElementById('setupModal');
+      m.style.display = m.style.display === 'flex' ? 'none' : 'flex';
+    }
+
+    // ==========================================
+    // DOWNLOAD STANDALONE HTML
+    // ==========================================
+    function downloadAsHtml() {
+      const doc = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([doc], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'clock-timer_overlay_round.html';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => {
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }, 100);
+    }
+
+    // ==========================================
+    // INITIALIZATION
+    // ==========================================
+    window.addEventListener('DOMContentLoaded', () => {
+      resetTimer();
+      applyStyleProperties();
+      applyEdgePositioning();
+      updatePlacementDisplay();
+    });
+  </script>
+</body>
+</html>
